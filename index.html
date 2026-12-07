@@ -614,6 +614,48 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
   tr,.kpi-card,.grid-2>div{break-inside:avoid;}
   .v2-anim{animation:none !important;}
 }
+
+/* ════════ v4 架構重整：總覽切換、營收拆解、待關注 ════════ */
+.v4-seg{display:inline-flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;margin-bottom:16px;}
+.v4-seg button{padding:7px 18px;border-radius:6px;border:0;background:transparent;color:var(--text2);font-family:var(--font);font-size:13px;cursor:pointer;white-space:nowrap;}
+.v4-seg button.active{background:var(--accent);color:#FDFCF9;font-weight:600;}
+.v4-basis{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);}
+.v4-basis .v4-seg{display:flex;margin:6px 0 0;}
+.v4-basis .v4-seg button{flex:1;padding:7px 8px;font-size:12.5px;}
+.v4-bluf{border-left:3px solid var(--accent);background:var(--bg3);border-radius:0 8px 8px 0;padding:12px 16px;margin:4px 0 16px;font-size:14px;line-height:1.85;color:var(--text);}
+.v4-drv{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin-bottom:18px;}
+.v4-drv .c{flex:1;min-width:128px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:11px 14px;}
+.v4-drv .op{align-self:center;color:var(--text3);font-size:18px;font-weight:600;}
+.v4-drv .l{font-size:12px;color:var(--text3);}
+.v4-drv .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;margin:3px 0 2px;line-height:1.2;}
+.v4-drv .v small{font-size:12px;font-weight:400;color:var(--text2);margin-left:3px;}
+.v4-drv .d{font-size:12.5px;}
+.v4-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;}
+.v4-chip{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:6px 13px;font-family:var(--font);font-size:12.5px;color:var(--text2);cursor:pointer;white-space:nowrap;}
+.v4-chip:hover{border-color:var(--accent);}
+.v4-chip.on{background:var(--accent);border-color:var(--accent);color:#FDFCF9;}
+.v4-chip b{font-variant-numeric:tabular-nums;margin-left:2px;}
+.v4-flag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:10px;margin:1px 3px 1px 0;white-space:nowrap;font-weight:600;}
+.v4-flag.r{background:rgba(220,53,69,.10);color:var(--danger);}
+.v4-flag.y{background:rgba(255,193,7,.14);color:#8A6100;}
+tr.v4-row{cursor:pointer;}
+.v4-badge{margin-left:auto;min-width:20px;text-align:center;background:var(--danger);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;font-weight:600;font-variant-numeric:tabular-nums;}
+.mobile-tab-icon{position:relative;}
+.mobile-tab-icon .v4-badge{position:absolute;top:-5px;left:14px;margin:0;font-size:10px;padding:0 5px;min-width:16px;line-height:16px;}
+.v4-sdh{font-size:13px;font-weight:700;color:var(--text);margin:18px 0 6px;padding-top:14px;border-top:1px solid var(--border);}
+@media (max-width:768px){
+  .v4-seg{display:flex;margin-bottom:12px;}
+  .v4-seg button{flex:1;padding:9px 6px;}
+  .v4-drv .op{display:none;}
+  .v4-drv .c{min-width:calc(50% - 4px);}
+  .v4-bluf{font-size:13.5px;padding:11px 13px;}
+}
+.ch-table td.tl:first-child{white-space:nowrap;}
+@media (max-width:768px){
+  #storeDetailModal div:has(>#sd-chart){height:230px !important;}
+  #v4-watch .ch-table td.tl:nth-child(2){min-width:96px;}
+}
+@media print{#v4-ovtabs{display:none !important;}}
 </style>
 </head>
 <body>
@@ -625,6 +667,10 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
   <symbol id="v3i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
   <symbol id="v3i-compare" viewBox="0 0 24 24"><path d="M5 21V10M12 21V4M19 21v-7"/></symbol>
   <symbol id="v3i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="v3i-watch" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="v3i-store" viewBox="0 0 24 24"><path d="M4 10l1.5-5h13L20 10M5 10v10h14V10M3.5 10h17M10 20v-5h4v5"/></symbol>
+  <symbol id="v3i-channel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.4 6.4M12 12H3"/></symbol>
+  <symbol id="v3i-tools" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.6-4.6"/></symbol>
   <symbol id="v3i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
   <symbol id="v3i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
   <symbol id="v3i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3M7 14h10v7H7z"/></symbol>
@@ -675,20 +721,22 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
 
 <nav>
   <div class="nav-logo"><div class="brand">UG 茶飲</div><div class="sub">Operations Dashboard</div></div>
-  <div class="nav-section">資料</div>
+  <div class="nav-section">每日</div>
+  <div class="nav-item active" id="nav-today" onclick="switchPage('today')"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-today"/></svg><span>總覽</span></div>
+  <div class="nav-item" id="nav-watch" onclick="switchPage('watch')"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-watch"/></svg><span>待關注</span><span class="v4-badge" id="v4-watch-badge" hidden></span></div>
+  <div class="nav-section">深入分析</div>
+  <div class="nav-item" id="nav-compare" onclick="switchPage('compare')"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-store"/></svg><span>門市</span></div>
+  <div class="nav-item" id="nav-channel" onclick="switchPage('channel')"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-channel"/></svg><span>渠道</span></div>
+  <div class="nav-item" id="nav-trend" onclick="switchPage('trend')"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-tools"/></svg><span>分析工具</span></div>
+  <div class="nav-section">預測</div>
+  <div class="nav-item" id="nav-target" onclick="switchPage('target')"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-target"/></svg><span>目標缺口</span></div>
+  <div class="nav-section">管理</div>
   <div class="nav-item" id="nav-upload" onclick="checkPassword()"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-upload"/></svg><span>更新資料</span><span class="v3-tag">管理員</span></div>
-  <div class="nav-section">分析</div>
-  <div class="nav-item active" id="nav-today" onclick="switchPage('today',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-today"/></svg><span>今日現況</span></div>
-  <div class="nav-item" id="nav-weekly" onclick="switchPage('weekly',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-weekly"/></svg><span>週報</span></div>
-  <div class="nav-item" id="nav-monthly" onclick="switchPage('monthly',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-monthly"/></svg><span>月報</span></div>
-  <div class="nav-item" id="nav-trend" onclick="switchPage('trend',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-trend"/></svg><span>趨勢分析</span></div>
-  <div class="nav-item" id="nav-compare" onclick="switchPage('compare',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-compare"/></svg><span>門市對比</span></div>
-      <div class="nav-item" id="nav-target" onclick="switchPage('target',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-target"/></svg><span>目標缺口</span></div>
   <div class="nav-footer" id="v3-fresh-nav"><span class="pulse"></span>真實營運資料 · 登入連動</div>
 </nav>
 <main>
   <header>
-    <div class="header-title" id="page-title">今日現況</div>
+    <div class="header-title" id="page-title">總覽</div>
     <button type="button" class="v3-user-btn" id="v3-user-btn" aria-label="帳號選單" onclick="event.stopPropagation();ugV3.toggleUserMenu()"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-user"/></svg></button>
     <i class="v3-break"></i>
     <div class="hdr-divider"></div>
@@ -713,6 +761,13 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
           </div>
           <button class="dr-apply" onclick="applyCustomRange()">套用日期區間</button>
           <div class="dr-range-note" id="dr-range-note"></div>
+          <div class="v4-basis">
+            <div class="dr-input-label">比較基準（門市與分區的成長／衰退）</div>
+            <div class="v4-seg">
+              <button type="button" class="active" data-basis="month" onclick="setBasis('month')">前一個自然月</button>
+              <button type="button" data-basis="equal" onclick="setBasis('equal')">等長前期</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -794,222 +849,33 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
           <div style="font-size:44px;margin-bottom:14px" id="push-icon">⏳</div>
           <div style="font-size:19px;font-weight:700;margin-bottom:8px" id="push-title">正在上傳…</div>
           <div id="push-log" style="font-size:12px;color:var(--text3);margin-bottom:20px;line-height:2;text-align:left;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;width:100%;min-height:80px;font-family:var(--mono);"></div>
-          <button id="push-done-btn" class="btn-primary" style="display:none" onclick="switchPage('today',document.getElementById('nav-today'))">前往今日現況 →</button>
+          <button id="push-done-btn" class="btn-primary" style="display:none" onclick="switchPage('today')">前往總覽 →</button>
           <button id="push-retry-btn" class="btn-secondary" style="display:none;margin-top:8px" onclick="resetUpload()">← 重試</button>
         </div>
       </div>
 
     </div>
-    <!-- TODAY -->
+    <div id="v4-ovtabs" class="v4-seg" role="group" aria-label="總覽時間" hidden>
+      <button type="button" data-p="today" onclick="switchPage('today')">所選區間</button>
+      <button type="button" data-p="weekly" onclick="switchPage('weekly')">週報</button>
+      <button type="button" data-p="monthly" onclick="switchPage('monthly')">月報</button>
+    </div>
+
+    <!-- 總覽 · 所選區間 -->
     <div class="tab-page active" id="page-today">
       <div id="data-info-today"></div>
       <div class="section-title" id="today-title">最新日期全門市加總</div>
       <div class="kpi-row" id="today-kpis"></div>
-      <div class="chart-panel" id="rank-wall-panel">
-        <div class="chart-header">
-          <div>
-            <div class="chart-title">各門市表現一覽</div>
-            <div class="chart-sub" id="rank-wall-sub">依每店日均由高到低排序 · 成長/衰退以前月為基準</div>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;">
-            <span id="rank-wall-count" style="font-size:11px;color:var(--text3)"></span>
-            <div style="display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;">
-              <button id="rank-sort-perf" class="rank-sort-btn active" onclick="setRankSort('perf',this)">業績排名</button>
-              <button id="rank-sort-growth" class="rank-sort-btn" onclick="setRankSort('growth',this)">成長排序</button>
-            </div>
-            <div style="display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;">
-              <button id="rank-view-card" class="rank-view-btn active" onclick="setRankView('card',this)">卡片</button>
-              <button id="rank-view-list" class="rank-view-btn" onclick="setRankView('list',this)">條列</button>
-            </div>
-          </div>
-        </div>
-        <div id="rank-avg-card"></div>
-        <div id="rank-card-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;"></div>
-      </div>
-      <div class="grid-2">
-        <div class="chart-panel">
-          <div class="chart-header"><div><div class="chart-title">渠道結構</div><div class="chart-sub" id="today-channel-sub">自有（冷色）vs 高抽成外送（暖色）</div></div><div id="ch-metric-toggle" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px"></div></div>
-          <div class="chbar" id="ch-bar"></div>
-          <div class="ch-split">
-            <div class="ch-split-b self"><div class="pc" id="ch-self-pc">—</div><div class="lbl">自有渠道（現場＋ODO）</div></div>
-            <div class="ch-split-b deliv"><div class="pc" id="ch-deliv-pc">—</div><div class="lbl">外送渠道（UB＋FP）</div></div>
-          </div>
-        </div>
-        <div class="chart-panel">
-          <div class="chart-header"><div><div class="chart-title">渠道明細</div><div class="chart-sub" id="today-channel-detail-sub">營收佔比</div></div></div>
-          <div class="ch-leg" id="ch-leg"></div>
-        </div>
-      </div>
-
-      <!-- 週間業績對比 -->
-      <div class="chart-panel" id="weekly-compare-panel">
-        <div class="chart-header">
-          <div>
-            <div class="chart-title" id="weekly-compare-title">週間業績對比</div>
-            <div class="chart-sub" id="weekly-compare-sub">近 7 天實績 vs 過去 4 週同期平均</div>
-          </div>
-          <span class="chart-badge ok" id="weekly-compare-badge">近 7 天</span>
-        </div>
-        <canvas id="weekly-compare-chart"></canvas>
-      </div>
-
-      <!-- 上週 vs 上上週（同星期幾） -->
-      <div class="chart-panel" id="wow-compare-panel">
-        <div class="chart-header">
-          <div>
-            <div class="chart-title">上週 vs 上上週（同星期幾）</div>
-            <div class="chart-sub">自動取最近兩個完整週（週一～週日），每週一更新即可直接看，免調日期</div>
-          </div>
-          <div id="wow-metric-btns" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"></div>
-        </div>
-        <div id="wow-headline" style="margin:8px 0 14px"></div>
-        <canvas id="wow-compare-chart"></canvas>
-      </div>
-
-    </div>
-    <!-- TREND -->
-    <div class="tab-page" id="page-trend">
-      <div id="data-info-trend"></div>
-      <!-- 特定日／颱風 影響分析 -->
-      <div class="chart-panel">
-        <div class="chart-header">
-          <div>
-            <div class="chart-title">🌀 特定日／颱風 影響分析</div>
-            <div class="chart-sub">選事件區間，自動對比「前一週同星期」，看營收／來客／渠道受影響幅度</div>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-            <input type="date" id="impact-start" onchange="renderImpact()" style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--font);font-size:12px">
-            <span style="color:var(--text3)">～</span>
-            <input type="date" id="impact-end" onchange="renderImpact()" style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--font);font-size:12px">
-          </div>
-        </div>
-        <div id="impact-result"></div>
-      </div>
-      <!-- 單店日營收 · 同星期對比 -->
-      <div class="chart-panel">
-        <div class="chart-header">
-          <div>
-            <div class="chart-title">📊 單店日營收 · 同星期對比</div>
-            <div class="chart-sub">選一天，對比「過去 N 週同一星期」的單店平均日營收（全區＋各區）</div>
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-            <input type="date" id="wkday-date" onchange="renderWeekdayCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--font);font-size:12px">
-            <select id="wkday-n" onchange="renderWeekdayCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--font);font-size:12px">
-              <option value="2">近2週</option><option value="4" selected>近4週</option><option value="8">近8週</option>
-            </select>
-          </div>
-        </div>
-        <div id="wkday-headline" style="margin:6px 0 12px"></div>
-        <div id="wkday-result" style="overflow-x:auto"></div>
-      </div>
-      <!-- 渠道月趨勢 -->
-      <div class="chart-panel">
-        <div class="chart-header">
-          <div>
-            <div class="chart-title">📈 渠道月趨勢</div>
-            <div class="chart-sub">各渠道逐月變化，看外送（UB/FP）是否下滑、現場是否補上</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <div id="chmon-metric-btns" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px"></div>
-            <div id="chmon-basis-btns" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px"></div>
-          </div>
-        </div>
-        <div id="chmon-cards" style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px"></div>
-        <div id="chmon-summary" style="font-size:12px;color:var(--text2);line-height:1.8;margin:4px 0 12px"></div>
-        <div style="height:300px;position:relative"><canvas id="chmon-chart"></canvas></div>
-      </div>
-      <!-- 渠道區間對比（自選 A vs B） -->
-      <div class="chart-panel">
-        <div class="chart-header">
-          <div>
-            <div class="chart-title">🔀 渠道區間對比（自選 A vs B）</div>
-            <div class="chart-sub">任選兩段期間比各渠道（如 7月 vs 3月、本週一~五 vs 6月同期）· 預設店日均可比不同長度</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <div id="chcmp-metric-btns" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px"></div>
-            <div id="chcmp-basis-btns" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px"></div>
-          </div>
-        </div>
-        <div style="display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 12px;font-size:12px;color:var(--text2)">
-          <div style="display:flex;gap:5px;align-items:center"><b style="color:var(--accent)">A</b>
-            <input type="date" id="chcmp-a-start" onchange="renderChannelCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-family:var(--font);font-size:12px">～
-            <input type="date" id="chcmp-a-end" onchange="renderChannelCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-family:var(--font);font-size:12px"></div>
-          <div style="display:flex;gap:5px;align-items:center"><b style="color:var(--text2)">B</b>
-            <input type="date" id="chcmp-b-start" onchange="renderChannelCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-family:var(--font);font-size:12px">～
-            <input type="date" id="chcmp-b-end" onchange="renderChannelCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-family:var(--font);font-size:12px"></div>
-        </div>
-        <div id="chcmp-cards" style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px"></div>
-        <div id="chcmp-table" style="overflow-x:auto"></div>
-        <div style="font-size:13px;font-weight:700;color:var(--text);margin:18px 0 8px">各分區 · 哪一區外送掉最多</div>
-        <div id="chcmp-zone" style="overflow-x:auto"></div>
+      <div class="chart-panel" id="v4-ov-panel">
+        <div class="chart-header"><div>
+          <div class="chart-title">營收拆解與分區比較</div>
+          <div class="chart-sub" id="v4-ov-sub"></div>
+        </div></div>
+        <div id="v4-ov"></div>
       </div>
       <div class="chart-panel"><div class="chart-header"><div><div class="chart-title">每日走勢折線圖</div><div class="chart-sub" id="trend-sub">依篩選門市與日期區間</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div id="trend-ch-btns" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;"></div><div style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;"><button class="rank-sort-btn active" id="trend-mode-total" onclick="setTrendMode('total',this)">店累積</button><button class="rank-sort-btn" id="trend-mode-avg" onclick="setTrendMode('avg',this)">店均</button></div></div></div><div id="trend-summary" style="display:flex;gap:10px;margin:4px 0 14px;flex-wrap:wrap;"></div><canvas id="trend-line" class="trend-canvas"></canvas></div>
-      <div class="grid-2">
-        <div class="chart-panel"><div class="chart-header"><div><div class="chart-title">週間分佈（每店日均）</div><div class="chart-sub" id="weekday-sub">本期 vs 前4週基線</div></div></div><div id="weekday-summary" style="display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap;"></div><canvas id="trend-weekday"></canvas></div>
-        <div class="chart-panel"><div class="chart-header"><div><div class="chart-title">天氣影響分析</div><div class="chart-sub">晴 / 陰 / 雨 日平均對比</div></div></div><canvas id="trend-weather"></canvas></div>
-      </div>
-    <div class="chart-panel" style="margin-top:16px"><div class="chart-header"><div><div class="chart-title">門店趨勢比較</div><div class="chart-sub">勾選門店·逐日折線·可切換指標</div></div><div id="cmpMetricBtns" style="display:flex;gap:6px;flex-wrap:wrap"></div></div><div id="cmpStoreBox" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;max-height:96px;overflow:auto"></div><canvas id="storeCompareChart" height="110"></canvas></div></div>
-    <!-- COMPARE -->
-    <div class="tab-page" id="page-compare">
-      <div id="anomaly-alerts"></div>
-      <div class="chart-panel"><div class="chart-header"><div><div class="chart-title" id="chartb-title">杯單價/客單價檢視</div><div class="chart-sub" id="chartb-sub">左軸：每店日均業績 · 右軸：日均來客數 · 滑點看客單價</div></div><span class="chart-badge warn" id="chartb-badge">偵測中…</span></div><div id="chart-b-summary" style="display:flex;gap:10px;margin:4px 0 14px;flex-wrap:wrap;"></div><canvas id="chart-b"></canvas></div>
-      <div class="grid-2">
-        <div class="chart-panel"><div class="chart-header"><div><div class="chart-title">門市排名 Top5 / Bottom5</div><div class="chart-sub" id="chart-c-sub">依當前維度，由高到低</div></div></div><canvas id="chart-c"></canvas></div>
-        <div class="chart-panel"><div class="chart-header"><div><div class="chart-title">渠道結構健康度</div><div class="chart-sub">水平長條色階：左綠（自有現場/ODO）→ 右紅（高抽成外送 UB/FP），紅色越長＝外送依賴越重</div></div></div><canvas id="chart-d"></canvas></div>
-      </div>
-
-      <!-- 渠道結構分析（含抽傭） -->
-      <div class="chart-panel">
-        <div class="chart-header">
-          <div>
-            <div class="chart-title">渠道結構分析（含抽傭損失）</div>
-            <div class="chart-sub">UB 抽33%、FP 抽31%</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <!-- 指標切換 -->
-            <div style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;">
-              <button class="ch-metric-btn ch-metric-active" id="ch-metric-ratio" onclick="setChMetric('ratio',this)">渠道比例</button>
-              <button class="ch-metric-btn" id="ch-metric-growth" onclick="setChMetric('growth',this)">成長率</button>
-            </div>
-            <!-- 渠道選擇 -->
-            <div style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;">
-              <button class="ch-key-btn ch-key-active" data-chkey="onsite" onclick="setChKey('onsite',this)" style="color:#28A745">現場</button>
-              <button class="ch-key-btn" data-chkey="odo" onclick="setChKey('odo',this)" style="color:var(--accent2)">ODO</button>
-              <button class="ch-key-btn" data-chkey="ub" onclick="setChKey('ub',this)" style="color:var(--accent)">UB</button>
-              <button class="ch-key-btn" data-chkey="fp" onclick="setChKey('fp',this)" style="color:var(--purple)">FP</button>
-            </div>
-            <!-- 排序方向 -->
-            <button class="ch-dir-btn" id="ch-dir-btn" onclick="toggleChDir()" title="切換排序方向">
-              <span id="ch-dir-icon">🟢</span> <span id="ch-dir-txt">高→低</span>
-            </button>
-          </div>
-        </div>
-        <div id="ch-alert-wrap"></div>
-        <div class="ch-table-wrap">
-          <table class="ch-table">
-            <thead>
-              <tr>
-                <th class="tl" style="min-width:90px">門市</th>
-                <th class="tsep tl" style="min-width:80px">整體業績</th>
-                <th class="tsep" style="color:#28A745;min-width:90px;text-align:center">現場</th>
-                <th class="tsep" style="color:var(--accent2);min-width:90px;text-align:center">ODO</th>
-                <th class="tsep" style="color:var(--accent);min-width:90px;text-align:center">UberEats<br><span style="font-weight:400;font-size:9px;opacity:.5">抽33%</span></th>
-                <th class="tsep" style="color:var(--purple);min-width:90px;text-align:center">Foodpanda<br><span style="font-weight:400;font-size:9px;opacity:.5">抽31%</span></th>
-                <th class="tsep" style="min-width:80px">判斷</th>
-              </tr>
-            </thead>
-            <tbody id="ch-tbody"></tbody>
-          </table>
-        </div>
-        <div style="margin-top:12px;display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--text3);">
-          <span>📌 <b style="color:var(--text2)">實收</b> = 帳面 × (1－抽傭率)</span>
-          <span>📌 外送佔比△↑紅=獲利侵蝕；現場↑綠=健康</span>
-          <span>📌 <b style="color:var(--text2)">⇅</b> 點擊依該渠道佔比偏移排序</span>
-        </div>
-      </div>
     </div>
-
-    <!-- 週報 -->
+    <!-- 總覽 · 週報 -->
     <div class="tab-page" id="page-weekly">
       <div class="chart-panel">
         <div class="chart-header">
@@ -1039,8 +905,7 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
         <div id="weekly-note" style="font-size:11px;color:var(--text3);margin-top:14px;line-height:1.7"></div>
       </div>
     </div>
-
-    <!-- 月報 -->
+    <!-- 總覽 · 月報 -->
     <div class="tab-page" id="page-monthly">
       <div class="chart-panel">
         <div class="chart-header">
@@ -1074,7 +939,205 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
       </div>
     </div>
 
-    <!-- 目標缺口頁 -->
+    <!-- 待關注 -->
+    <div class="tab-page" id="page-watch">
+      <div class="chart-panel">
+        <div class="chart-header"><div>
+          <div class="chart-title">待關注門市</div>
+          <div class="chart-sub" id="v4-watch-sub"></div>
+        </div></div>
+        <div id="v4-watch"></div>
+      </div>
+    </div>
+
+    <!-- 門市 -->
+    <div class="tab-page" id="page-compare">
+      <div class="chart-panel" id="rank-wall-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">各門市表現一覽</div>
+            <div class="chart-sub" id="rank-wall-sub">依每店日均由高到低排序 · 成長/衰退以前月為基準</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span id="rank-wall-count" style="font-size:11px;color:var(--text3)"></span>
+            <div style="display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;">
+              <button id="rank-sort-perf" class="rank-sort-btn active" onclick="setRankSort('perf',this)">業績排名</button>
+              <button id="rank-sort-growth" class="rank-sort-btn" onclick="setRankSort('growth',this)">成長排序</button>
+            </div>
+            <div style="display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;">
+              <button id="rank-view-card" class="rank-view-btn active" onclick="setRankView('card',this)">卡片</button>
+              <button id="rank-view-list" class="rank-view-btn" onclick="setRankView('list',this)">條列</button>
+            </div>
+          </div>
+        </div>
+        <div id="rank-avg-card"></div>
+        <div id="rank-card-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;"></div>
+      </div>
+      <div class="grid-2">
+        <div class="chart-panel"><div class="chart-header"><div><div class="chart-title" id="chartb-title">杯單價/客單價檢視</div><div class="chart-sub" id="chartb-sub">左軸：每店日均業績 · 右軸：日均來客數 · 滑點看客單價</div></div><span class="chart-badge warn" id="chartb-badge">偵測中…</span></div><div id="chart-b-summary" style="display:flex;gap:10px;margin:4px 0 14px;flex-wrap:wrap;"></div><canvas id="chart-b"></canvas></div>
+        <div class="chart-panel"><div class="chart-header"><div><div class="chart-title">門市排名 Top5 / Bottom5</div><div class="chart-sub" id="chart-c-sub">依當前維度，由高到低</div></div></div><canvas id="chart-c"></canvas></div>
+      </div>
+      <div class="chart-panel"><div class="chart-header"><div><div class="chart-title">門店趨勢比較</div><div class="chart-sub">勾選門店·逐日折線·可切換指標</div></div><div id="cmpMetricBtns" style="display:flex;gap:6px;flex-wrap:wrap"></div></div><div id="cmpStoreBox" style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;max-height:96px;overflow:auto"></div><canvas id="storeCompareChart" height="110"></canvas></div>
+    </div>
+
+    <!-- 渠道 -->
+    <div class="tab-page" id="page-channel">
+      <div class="grid-2">
+        <div class="chart-panel">
+          <div class="chart-header"><div><div class="chart-title">渠道結構</div><div class="chart-sub" id="today-channel-sub">自有（冷色）vs 高抽成外送（暖色）</div></div><div id="ch-metric-toggle" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px"></div></div>
+          <div class="chbar" id="ch-bar"></div>
+          <div class="ch-split">
+            <div class="ch-split-b self"><div class="pc" id="ch-self-pc">—</div><div class="lbl">自有渠道（現場＋ODO）</div></div>
+            <div class="ch-split-b deliv"><div class="pc" id="ch-deliv-pc">—</div><div class="lbl">外送渠道（UB＋FP）</div></div>
+          </div>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-header"><div><div class="chart-title">渠道明細</div><div class="chart-sub" id="today-channel-detail-sub">營收佔比</div></div></div>
+          <div class="ch-leg" id="ch-leg"></div>
+        </div>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">渠道結構分析（含抽傭損失）</div>
+            <div class="chart-sub">UB 抽35%、FP 抽31%</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <!-- 指標切換 -->
+            <div style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;">
+              <button class="ch-metric-btn ch-metric-active" id="ch-metric-ratio" onclick="setChMetric('ratio',this)">渠道比例</button>
+              <button class="ch-metric-btn" id="ch-metric-growth" onclick="setChMetric('growth',this)">成長率</button>
+            </div>
+            <!-- 渠道選擇 -->
+            <div style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px;">
+              <button class="ch-key-btn ch-key-active" data-chkey="onsite" onclick="setChKey('onsite',this)" style="color:#28A745">現場</button>
+              <button class="ch-key-btn" data-chkey="odo" onclick="setChKey('odo',this)" style="color:var(--accent2)">ODO</button>
+              <button class="ch-key-btn" data-chkey="ub" onclick="setChKey('ub',this)" style="color:var(--accent)">UB</button>
+              <button class="ch-key-btn" data-chkey="fp" onclick="setChKey('fp',this)" style="color:var(--purple)">FP</button>
+            </div>
+            <!-- 排序方向 -->
+            <button class="ch-dir-btn" id="ch-dir-btn" onclick="toggleChDir()" title="切換排序方向">
+              <span id="ch-dir-icon">🟢</span> <span id="ch-dir-txt">高→低</span>
+            </button>
+          </div>
+        </div>
+        <div id="ch-alert-wrap"></div>
+        <div class="ch-table-wrap">
+          <table class="ch-table">
+            <thead>
+              <tr>
+                <th class="tl" style="min-width:90px">門市</th>
+                <th class="tsep tl" style="min-width:80px">整體業績</th>
+                <th class="tsep" style="color:#28A745;min-width:90px;text-align:center">現場</th>
+                <th class="tsep" style="color:var(--accent2);min-width:90px;text-align:center">ODO</th>
+                <th class="tsep" style="color:var(--accent);min-width:90px;text-align:center">UberEats<br><span style="font-weight:400;font-size:9px;opacity:.5">抽35%</span></th>
+                <th class="tsep" style="color:var(--purple);min-width:90px;text-align:center">Foodpanda<br><span style="font-weight:400;font-size:9px;opacity:.5">抽31%</span></th>
+                <th class="tsep" style="min-width:80px">判斷</th>
+              </tr>
+            </thead>
+            <tbody id="ch-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--text3);">
+          <span>📌 <b style="color:var(--text2)">實收</b> = 帳面 × (1－抽傭率)</span>
+          <span>📌 外送佔比△↑紅=獲利侵蝕；現場↑綠=健康</span>
+          <span>📌 <b style="color:var(--text2)">⇅</b> 點擊依該渠道佔比偏移排序</span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="chart-panel"><div class="chart-header"><div><div class="chart-title">渠道結構健康度</div><div class="chart-sub">水平長條色階：左綠（自有現場/ODO）→ 右紅（高抽成外送 UB/FP），紅色越長＝外送依賴越重</div></div></div><canvas id="chart-d"></canvas></div>
+        <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">📈 渠道月趨勢</div>
+            <div class="chart-sub">各渠道逐月變化，看外送（UB/FP）是否下滑、現場是否補上</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <div id="chmon-metric-btns" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px"></div>
+            <div id="chmon-basis-btns" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px"></div>
+          </div>
+        </div>
+        <div id="chmon-cards" style="display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px"></div>
+        <div id="chmon-summary" style="font-size:12px;color:var(--text2);line-height:1.8;margin:4px 0 12px"></div>
+        <div style="height:300px;position:relative"><canvas id="chmon-chart"></canvas></div>
+      </div>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">🔀 渠道區間對比（自選 A vs B）</div>
+            <div class="chart-sub">任選兩段期間比各渠道（如 7月 vs 3月、本週一~五 vs 6月同期）· 預設店日均可比不同長度</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <div id="chcmp-metric-btns" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px"></div>
+            <div id="chcmp-basis-btns" style="display:flex;gap:3px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:3px"></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 12px;font-size:12px;color:var(--text2)">
+          <div style="display:flex;gap:5px;align-items:center"><b style="color:var(--accent)">A</b>
+            <input type="date" id="chcmp-a-start" onchange="renderChannelCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-family:var(--font);font-size:12px">～
+            <input type="date" id="chcmp-a-end" onchange="renderChannelCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-family:var(--font);font-size:12px"></div>
+          <div style="display:flex;gap:5px;align-items:center"><b style="color:var(--text2)">B</b>
+            <input type="date" id="chcmp-b-start" onchange="renderChannelCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-family:var(--font);font-size:12px">～
+            <input type="date" id="chcmp-b-end" onchange="renderChannelCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 8px;color:var(--text);font-family:var(--font);font-size:12px"></div>
+        </div>
+        <div id="chcmp-cards" style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px"></div>
+        <div id="chcmp-table" style="overflow-x:auto"></div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin:18px 0 8px">各分區 · 哪一區外送掉最多</div>
+        <div id="chcmp-zone" style="overflow-x:auto"></div>
+      </div>
+    </div>
+
+    <!-- 分析工具 -->
+    <div class="tab-page" id="page-trend">
+      <div id="data-info-trend"></div>
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">🌀 特定日／颱風 影響分析</div>
+            <div class="chart-sub">選事件區間，自動對比「前一週同星期」，看營收／來客／渠道受影響幅度</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <input type="date" id="impact-start" onchange="renderImpact()" style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--font);font-size:12px">
+            <span style="color:var(--text3)">～</span>
+            <input type="date" id="impact-end" onchange="renderImpact()" style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--font);font-size:12px">
+          </div>
+        </div>
+        <div id="impact-result"></div>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">📊 單店日營收 · 同星期對比</div>
+            <div class="chart-sub">選一天，對比「過去 N 週同一星期」的單店平均日營收（全區＋各區）</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <input type="date" id="wkday-date" onchange="renderWeekdayCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--font);font-size:12px">
+            <select id="wkday-n" onchange="renderWeekdayCompare()" style="background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-family:var(--font);font-size:12px">
+              <option value="2">近2週</option><option value="4" selected>近4週</option><option value="8">近8週</option>
+            </select>
+          </div>
+        </div>
+        <div id="wkday-headline" style="margin:6px 0 12px"></div>
+        <div id="wkday-result" style="overflow-x:auto"></div>
+      </div>
+      <div class="chart-panel" id="weekly-compare-panel">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title" id="weekly-compare-title">週間業績對比</div>
+            <div class="chart-sub" id="weekly-compare-sub">近 7 天實績 vs 過去 4 週同期平均</div>
+          </div>
+          <span class="chart-badge ok" id="weekly-compare-badge">近 7 天</span>
+        </div>
+        <canvas id="weekly-compare-chart"></canvas>
+      </div>
+      <div class="grid-2">
+        <div class="chart-panel"><div class="chart-header"><div><div class="chart-title">週間分佈（每店日均）</div><div class="chart-sub" id="weekday-sub">本期 vs 前4週基線</div></div></div><div id="weekday-summary" style="display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap;"></div><canvas id="trend-weekday"></canvas></div>
+        <div class="chart-panel"><div class="chart-header"><div><div class="chart-title">天氣影響分析</div><div class="chart-sub">晴 / 陰 / 雨 日平均對比</div></div></div><canvas id="trend-weather"></canvas></div>
+      </div>
+    </div>
+
+    <!-- 目標缺口 -->
     <div class="tab-page" id="page-target">
       <div class="chart-panel">
         <div class="chart-header">
@@ -1113,7 +1176,7 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
       </div>
 
       <!-- 天氣模型驗證（回測） -->
-      <div class="chart-panel" style="margin-top:16px">
+      <div class="chart-panel">
         <div class="chart-header"><div>
           <div class="chart-title">🧪 天氣模型驗證（回測）</div>
           <div class="chart-sub">用歷史「實際天氣」回測：天氣到底影響營收多少、加入天氣有沒有讓預測更準（不需預報）</div>
@@ -1121,6 +1184,9 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
         <div id="weather-validation"><div style="color:var(--text3);padding:10px">計算中…</div></div>
       </div>
     </div>
+
+    <!-- 已由其他區塊取代、保留元素供既有程式寫入 -->
+    <div hidden><div id="anomaly-alerts"></div></div>
 
   </div>
 </main>
@@ -1137,33 +1203,34 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
     </div>
     <div id="sd-kpis" style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;"></div>
     <div style="height:300px;position:relative;"><canvas id="sd-chart"></canvas></div>
+    <div id="sd-extra"></div>
   </div>
 </div>
 
 <nav class="mobile-tab-bar">
-  <div class="mobile-tab-item active" id="mtab-today" onclick="mobileTab('today',this)">
+  <div class="mobile-tab-item active" id="mtab-today" onclick="switchPage('today')">
     <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-today"/></svg></span>
-    <span class="mobile-tab-label">今日現況</span>
+    <span class="mobile-tab-label">總覽</span>
   </div>
-  <div class="mobile-tab-item" id="mtab-weekly" onclick="mobileTab('weekly',this)">
-    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-weekly"/></svg></span>
-    <span class="mobile-tab-label">週報</span>
+  <div class="mobile-tab-item" id="mtab-watch" onclick="switchPage('watch')">
+    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-watch"/></svg><span class="v4-badge" id="v4-watch-badge-m" hidden></span></span>
+    <span class="mobile-tab-label">待關注</span>
   </div>
-  <div class="mobile-tab-item" id="mtab-monthly" onclick="mobileTab('monthly',this)">
-    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-monthly"/></svg></span>
-    <span class="mobile-tab-label">月報</span>
+  <div class="mobile-tab-item" id="mtab-compare" onclick="switchPage('compare')">
+    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-store"/></svg></span>
+    <span class="mobile-tab-label">門市</span>
   </div>
-  <div class="mobile-tab-item" id="mtab-trend" onclick="mobileTab('trend',this)">
-    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-trend"/></svg></span>
-    <span class="mobile-tab-label">趨勢分析</span>
+  <div class="mobile-tab-item" id="mtab-channel" onclick="switchPage('channel')">
+    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-channel"/></svg></span>
+    <span class="mobile-tab-label">渠道</span>
   </div>
-  <div class="mobile-tab-item" id="mtab-compare" onclick="mobileTab('compare',this)">
-    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-compare"/></svg></span>
-    <span class="mobile-tab-label">門市對比</span>
+  <div class="mobile-tab-item" id="mtab-trend" onclick="switchPage('trend')">
+    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-tools"/></svg></span>
+    <span class="mobile-tab-label">工具</span>
   </div>
-  <div class="mobile-tab-item" id="mtab-target" onclick="mobileTab('target',this)">
+  <div class="mobile-tab-item" id="mtab-target" onclick="switchPage('target')">
     <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-target"/></svg></span>
-    <span class="mobile-tab-label">目標缺口</span>
+    <span class="mobile-tab-label">目標</span>
   </div>
 </nav>
 <script>
@@ -1592,7 +1659,7 @@ document.getElementById('dr-end').addEventListener('change',()=>{
 const initRange=computeShortcut('cur-month');
 let state={
   page:'today',zones:new Set(ZONES),stores:new Set(STORE_LIST.map(s=>s.id)),
-  dim:'revenue',dateStart:initRange.start,dateEnd:initRange.end,activeShortcut:'cur-month',trendMode:'total'
+  dim:'revenue',dateStart:initRange.start,dateEnd:initRange.end,activeShortcut:'cur-month',trendMode:'total',basis:'month'
 };
 const charts={};
 function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
@@ -1664,16 +1731,20 @@ function closeAll(){['zone-dd','store-dd','dr-panel'].forEach(id=>document.getEl
 document.addEventListener('click',()=>{closeAll();if(window.ugV3)ugV3.closeUserMenu();});
 
 /* ══ PAGE / DIM ══ */
-const PAGE_TITLES={upload:'更新資料',today:'今日現況',weekly:'週報',monthly:'月報',trend:'趨勢分析',compare:'門市對比',target:'目標缺口'};
+const PAGE_TITLES={upload:'更新資料',today:'總覽',weekly:'總覽 · 週報',monthly:'總覽 · 月報',watch:'待關注',compare:'門市',channel:'渠道',trend:'分析工具',target:'目標缺口'};
+const OV_PAGES=['today','weekly','monthly'];   // 這三頁同屬「總覽」，以上方切換鈕互換
 function switchPage(p,el){
   state.page=p;
   document.querySelectorAll('.tab-page').forEach(x=>x.classList.remove('active'));
   document.getElementById('page-'+p).classList.add('active');
+  const navKey=OV_PAGES.indexOf(p)>=0?'today':p;
   document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
-  if(el) el.classList.add('active');
+  const navEl=document.getElementById('nav-'+navKey); if(navEl) navEl.classList.add('active');
   document.getElementById('page-title').textContent=PAGE_TITLES[p];
+  const ovt=document.getElementById('v4-ovtabs');
+  if(ovt){ ovt.hidden=OV_PAGES.indexOf(p)<0; ovt.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.p===p)); }
   // 同步底部 tab bar
-  const mTab=document.getElementById('mtab-'+p);
+  const mTab=document.getElementById('mtab-'+navKey);
   document.querySelectorAll('.mobile-tab-item').forEach(t=>t.classList.remove('active'));
   if(mTab) mTab.classList.add('active');
   const sc=document.getElementById('v3-content'); if(sc) sc.scrollTop=0;
@@ -2004,7 +2075,7 @@ function renderMonthly(){
       o.st.add(r.store);o.dy.add(r.date);o.n++;
     });
     o.stores=o.st.size;o.days=o.dy.size;
-    o.comm=o.ub*0.33+o.fp*0.31;
+    o.comm=o.ub*CH_COMM.ub+o.fp*CH_COMM.fp;
     return o;
   }
   function chAvail(a){return (a.ubO+a.fpO+a.odO)>0;}
@@ -2100,7 +2171,7 @@ function renderMonthly(){
     {label:'UberEats 金額',val:function(a){return a.ub;},money:true,unit:'元',avg:true},
     {label:'Foodpanda 金額',val:function(a){return a.fp;},money:true,unit:'元',avg:true},
     {label:'ODO 金額',val:function(a){return a.odo;},money:true,unit:'元',avg:true},
-    {label:'外送抽傭(UB33%·FP31%)',val:function(a){return a.comm;},money:true,unit:'元',avg:true,inv:true},
+    {label:'外送抽傭(UB35%·FP31%)',val:function(a){return a.comm;},money:true,unit:'元',avg:true,inv:true},
     {label:'現場來客占比',val:function(a){return chAvail(a)?(a.cust-a.ubO-a.fpO-a.odO)/a.cust*100:null;},unit:'%',pp:true},
     {label:'外送金額占比',val:function(a){return a.rev?(a.ub+a.fp)/a.rev*100:0;},unit:'%',pp:true,inv:true}
   ];
@@ -2461,7 +2532,7 @@ function renderChannelCompare(){
   }
 }
 
-function setTodayChMetric(m){ window._chMetric = m; renderToday(); }
+function setTodayChMetric(m){ window._todayChMetric = m; renderToday(); }
 function renderToday(){
   renderInfoBar('data-info-today');
   const ad = getActiveDates();
@@ -2558,7 +2629,7 @@ function renderToday(){
     <div class="kpi-card danger">
       <div class="kpi-label">外送抽傭費用</div>
       <div class="kpi-value danger">${commPct}<span style="font-size:13px;color:var(--text2)">%</span></div>
-      <div class="kpi-sub">抽傭 ${commWan} · UB33%·FP31%</div>
+      <div class="kpi-sub">抽傭 ${commWan} · UB35%·FP31%</div>
     </div>
   `;
 
@@ -2580,8 +2651,8 @@ function renderToday(){
   renderRankWall(byStore, allRows, dayCount);
 
   // ── 渠道圖：金額 / 杯數 / 來客 三種比例（各渠道有原始值；現場=總−三渠道；該期缺原始值時依營收占比估算）──
-  if(!window._chMetric) window._chMetric = 'amount';
-  const CHM = window._chMetric;
+  if(!window._todayChMetric) window._todayChMetric = 'amount';
+  const CHM = window._todayChMetric;
   const onsiteTotal = tot.onsite || Math.max(0, tot.revenue - tot.ub - tot.fp - tot.odo);
   // 回傳四渠道值 [現場, UB, FP, ODO] 與是否為估算
   function chByMetric(m){
@@ -2629,7 +2700,7 @@ function renderToday(){
     const chDefs=[
       {nm:'現場',     grp:'自有',         c:'var(--ch-onsite)', v:chVals[0]},
       {nm:'ODO 自取', grp:'自有',         c:'var(--ch-odo)',    v:chVals[3]},
-      {nm:'UberEats', grp:'外送 · 抽33%', c:'var(--ch-ub)',     v:chVals[1]},
+      {nm:'UberEats', grp:'外送 · 抽35%', c:'var(--ch-ub)',     v:chVals[1]},
       {nm:'Foodpanda',grp:'外送 · 抽31%', c:'var(--ch-fp)',     v:chVals[2]},
     ];
     if(chBarEl) chBarEl.innerHTML = chDefs.map(x=>{
@@ -2648,8 +2719,6 @@ function renderToday(){
     if(dEl) dEl.textContent=(delivV/chTotalVal*100).toFixed(1)+'%';
   }
 
-  renderWeeklyCompare();
-  renderWoWCompare();
 }
 
 /* ══ 上週 vs 上上週（同星期幾）：自動取最近兩個完整週(週一~週日) ══ */
@@ -2826,18 +2895,19 @@ function openStoreDetail(store){
   document.getElementById('sd-kpis').innerHTML =
       kc('期間店日均', fmt(avg)+unit, '共 '+dayN+' 天')
     + kc('期間總計', fmt(tot)+unit, '')
-    + kc('vs 前月基線', chgTxt, bAvg!=null?'前月日均 '+fmt(bAvg)+unit:'無基線', chgColor)
+    + kc('vs '+baseShort()+'基線', chgTxt, bAvg!=null?baseShort()+'日均 '+fmt(bAvg)+unit:'無基線', chgColor)
     + kc('單日最高', fmt(hi.v), hi.d)
     + kc('單日最低', fmt(lo.v), lo.d);
 
   modal.style.display='flex';
   var ds=[{label:dimLabel,data:vals,borderColor:C.a,backgroundColor:C.a+'22',fill:true,tension:0.3,pointRadius:3,pointHoverRadius:6,borderWidth:2.5}];
-  if(bAvg!=null) ds.push({label:'前月基線',data:dates.map(function(){return bAvg;}),borderColor:C.b+'99',borderDash:[6,4],pointRadius:0,borderWidth:1.5,fill:false,tension:0});
+  if(bAvg!=null) ds.push({label:baseShort()+'基線',data:dates.map(function(){return bAvg;}),borderColor:C.b+'99',borderDash:[6,4],pointRadius:0,borderWidth:1.5,fill:false,tension:0});
   mkChart('sd-chart',{type:'line',data:{labels:dates,datasets:ds},
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
       plugins:{legend:{labels:{boxWidth:11}},datalabels:{display:false},
         tooltip:{callbacks:{ afterLabel:function(ctx){ var w=wxDate[dates[ctx.dataIndex]]; return w?('天氣：'+w):''; } }}},
       scales:{x:{grid:{display:false}},y:{grid:{color:'#ECE8DF'},ticks:{callback:function(v){return state.dim==='revenue'&&v>=10000?(v/10000).toFixed(0)+'萬':v;}}}}}});
+  try{ v4StoreExtra(store); }catch(e){}
 }
 
 /* ══ RANK CARD WALL ══ */
@@ -3292,10 +3362,10 @@ function renderWeeklyCompare(){
 /* ══ TREND ══ */
 function renderTrend(){
   renderInfoBar('data-info-trend');
-  try{ renderImpact(); }catch(e){}
-  try{ renderWeekdayCompare(); }catch(e){}
-  try{ renderChannelMonthly(); }catch(e){}
-  try{ renderChannelCompare(); }catch(e){}
+  if(state.page==='trend'){
+    try{ renderImpact(); }catch(e){}
+    try{ renderWeekdayCompare(); }catch(e){}
+  }
   const rows=filterData(DATA);const dim=DIM_KEY[state.dim];
   const ad=getActiveDates();
 
@@ -3648,7 +3718,6 @@ function renderTrend(){
     }
   });
 
-  try{renderStoreCompare();}catch(e){}
 }
 function renderStoreCompare(){  if(typeof window._cmpMetric==='undefined') window._cmpMetric='revenue';  if(typeof window._cmpStores==='undefined'){window._cmpStores=new Set();}  if(typeof window._cmpOpenZones==='undefined'){window._cmpOpenZones=new Set();}  var METRICS=[['revenue','營業額'],['cups','杯數'],['customers','來客'],['ub','UB'],['fp','FP']];  var _ad=new Set(getActiveDates());  var rows=DATA.filter(function(r){return state.zones.has(r.zone)&&state.stores.has(r.store)&&_ad.has(r.date);});  var zoneStores={};var zoneOrder=[];  rows.forEach(function(r){if(!zoneStores[r.zone]){zoneStores[r.zone]=[];zoneOrder.push(r.zone);}if(zoneStores[r.zone].indexOf(r.store)<0)zoneStores[r.zone].push(r.store);});  zoneOrder.forEach(function(z){zoneStores[z].sort();});  var allStores=[];zoneOrder.forEach(function(z){zoneStores[z].forEach(function(s){allStores.push(s);});});  if(window._cmpStores.size===0){allStores.slice(0,3).forEach(function(s){window._cmpStores.add(s);});}  var mb=document.getElementById('cmpMetricBtns');  if(mb){mb.innerHTML=METRICS.map(function(m){var on=window._cmpMetric===m[0];return '<button onclick="setCmpMetric(\''+m[0]+'\')" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border);cursor:pointer;font-size:12px;font-family:var(--font);background:'+(on?'var(--accent)':'transparent')+';color:'+(on?'#fff':'var(--text2)')+';font-weight:'+(on?'600':'400')+'">'+m[1]+'</button>';}).join('');}  var sb=document.getElementById('cmpStoreBox');  if(sb){var html='';zoneOrder.forEach(function(z){    var open=window._cmpOpenZones.has(z);    var sel=zoneStores[z].filter(function(s){return window._cmpStores.has(s);}).length;    html+='<div style="border:1px solid var(--border);border-radius:8px;margin-bottom:6px;overflow:hidden">';    html+='<div onclick="toggleCmpZone(\''+z+'\')" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;cursor:pointer;background:var(--bg3);user-select:none">';    html+='<span style="font-size:12px;font-weight:600;color:var(--text)">'+(open?'▾':'▸')+' '+z+'</span>';    html+='<span style="font-size:11px;color:'+(sel>0?'var(--accent)':'var(--text3)')+'">'+(sel>0?sel+' / ':'')+zoneStores[z].length+' 店</span>';    html+='</div>';    if(open){html+='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px">';      zoneStores[z].forEach(function(s){var on=window._cmpStores.has(s);html+='<button onclick="toggleCmpStore(\''+s.replace(/'/g,"\\'")+'\')" style="padding:4px 10px;border-radius:14px;border:1px solid '+(on?'var(--accent)':'var(--border)')+';cursor:pointer;font-size:11px;font-family:var(--font);background:'+(on?'rgba(45,80,22,.15)':'transparent')+';color:'+(on?'var(--accent)':'var(--text3)')+'">'+s+'</button>';});      html+='</div>';}    html+='</div>';  });sb.innerHTML=html;}  var dates=[...getActiveDates()];  var PAL=['#2D5016','#28A745','#D39E00','#DC3545','#a78bfa','#22d3ee','#fb923c','#f472b6','#34d399','#e879f9'];  var selArr=[...window._cmpStores];  var ds=selArr.map(function(s,i){var byd={};rows.forEach(function(r){if(r.store===s)byd[r.date]=(byd[r.date]||0)+r[window._cmpMetric];});var c=PAL[i%PAL.length];return {label:s,data:dates.map(function(d){return byd[d]||0;}),borderColor:c,backgroundColor:c,borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0.3,fill:false};});  mkChart('storeCompareChart',{type:'line',data:{labels:dates,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{boxWidth:11,color:'#6B6B6B'}},datalabels:{display:false}},scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B',maxRotation:0,autoSkip:true,maxTicksLimit:10}},y:{grid:{color:'#ECE8DF'},ticks:{color:'#6B6B6B'}}}}});}
 function setCmpMetric(m){window._cmpMetric=m;renderStoreCompare();}
@@ -3847,6 +3916,11 @@ function renderCompare(){
 
 /* ══ 共用：計算「前月」基線（選定區間起始月份的上一個自然月） ══ */
 function getBaselineDates(){
+  if(state.basis==='equal'){            // 等長前期：緊接在所選區間之前、天數相同的一段
+    const act=getActiveDates(); if(!act.length) return [];
+    const t0=internalToDate(act[0],DATE_YEAR_MAP[act[0]]);
+    return ALL_DATES.filter(d=>internalToDate(d,DATE_YEAR_MAP[d])<t0).slice(-act.length);
+  }
   const ds = state.dateStart;
   let y = ds.getFullYear(), m = ds.getMonth(); // 0-based
   m -= 1; if(m < 0){ m = 11; y -= 1; }          // 上一個自然月
@@ -3858,14 +3932,15 @@ function getBaselineDates(){
 }
 function getBaselineLabel(){
   const p = getBaselineDates();
-  if(!p.length) return '無前月基線資料';
+  if(!p.length) return '無'+baseShort()+'基線資料';
   const mon = parseInt(p[0].split('/')[0]);
   const fmt = d => { const [m,day] = d.split('/'); return `${parseInt(m)}/${parseInt(day)}`; };
+  if(state.basis==='equal') return `等長前期（${fmt(p[0])}～${fmt(p[p.length-1])}，${p.length}天）`;
   return `前月 ${mon}月（${fmt(p[0])}～${fmt(p[p.length-1])}，${p.length}天）`;
 }
 
 /* ══ 渠道結構分析 ══ */
-const CH_COMM = {onsite:0, ub:0.33, fp:0.31, odo:0};
+const CH_COMM = {onsite:0, ub:0.35, fp:0.31, odo:0};   // UberEats 35%、Foodpanda 31%
 
 function renderChannelAnalysis(){
   const rows  = filterData(DATA);
@@ -3913,7 +3988,7 @@ function renderChannelAnalysis(){
       <div class="ch-alert-icon">⚠️</div>
       <div class="ch-alert-main">
         <div class="ch-alert-title">平台抽傭侵蝕提示</div>
-        <div class="ch-alert-sub">UB(33%) + FP(31%) 外送抽成傭金 <b style="color:var(--danger)">${fmtM(totCommCur/curData.length)}元</b>，佔整體 <b style="color:var(--danger)">${commRatio.toFixed(1)}%</b></div>
+        <div class="ch-alert-sub">UB(35%) + FP(31%) 外送抽成傭金 <b style="color:var(--danger)">${fmtM(totCommCur/curData.length)}元</b>，佔整體 <b style="color:var(--danger)">${commRatio.toFixed(1)}%</b></div>
       </div>
       <div class="ch-alert-nums">
         <div class="ch-num"><div class="ch-num-val" style="color:var(--danger)">−${fmtM(totCommCur/curData.length)}</div><div class="ch-num-lbl">外送抽成傭金</div></div>
@@ -4615,13 +4690,211 @@ function renderWeatherValidation(){
 
 
 /* ══ RENDER ALL ══ */
+/* ══════════ v4：比較基準、總覽拆解、待關注清單、單店補充 ══════════ */
+function baseShort(){ return state.basis==='equal'?'前期':'前月'; }
+function setBasis(b){
+  state.basis=(b==='equal')?'equal':'month';
+  document.querySelectorAll('[data-basis]').forEach(function(x){ x.classList.toggle('active',x.dataset.basis===state.basis); });
+  try{ var o=JSON.parse(localStorage.getItem('ugV3')||'{}'); o.basis=state.basis; localStorage.setItem('ugV3',JSON.stringify(o)); }catch(e){}
+  renderAll();
+}
+function v4Agg(rows){
+  var m={};
+  rows.forEach(function(r){
+    var o=m[r.store]||(m[r.store]={store:r.store,zone:r.zone,n:0,rev:0,cust:0,cups:0,disc:0,deliv:0});
+    o.n++; o.rev+=r.revenue; o.cust+=r.customers; o.cups+=r.cups; o.disc+=r.discount; o.deliv+=(r.ub||0)+(r.fp||0);
+  });
+  return m;
+}
+function v4Sum(list){
+  var t={n:0,rev:0,cust:0,cups:0,disc:0,deliv:0};
+  list.forEach(function(o){ t.n+=o.n; t.rev+=o.rev; t.cust+=o.cust; t.cups+=o.cups; t.disc+=o.disc; t.deliv+=o.deliv; });
+  return t;
+}
+// 全部換算成「每店每日」，不同天數、不同店數才能比
+function v4Met(t){
+  return { rev:t.n?t.rev/t.n:0, cust:t.n?t.cust/t.n:0, ticket:t.cust?t.rev/t.cust:0,
+           cupPrice:t.cups?t.rev/t.cups:0, cupsPer:t.cust?t.cups/t.cust:0,
+           deliv:t.rev?t.deliv/t.rev*100:0, disc:(t.rev+t.disc)?t.disc/(t.rev+t.disc)*100:0 };
+}
+function v4G(c,b){ return b>0?(c-b)/b*100:null; }
+function v4Delta(g){
+  if(g==null||isNaN(g)) return '<span style="color:var(--text3)">—</span>';
+  var flat=Math.abs(g)<1, col=flat?'var(--warn)':g>0?'#28A745':'var(--danger)';
+  return '<span style="color:'+col+';font-weight:600;white-space:nowrap">'+(flat?'─':g>0?'▲':'▼')+' '+(g>=0?'+':'')+g.toFixed(1)+'%</span>';
+}
+function v4Scope(dates){
+  var ds=new Set(dates);
+  return DATA.filter(function(r){ return state.zones.has(r.zone)&&state.stores.has(r.store)&&ds.has(r.date); });
+}
+function v4Money(v){ return v>=10000?(v/10000).toFixed(1)+'萬':Math.round(v).toLocaleString(); }
+function v4Esc(s){ return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];}); }
+
+/* ── 總覽：一句結論 → 營收拆解（同店）→ 分區比較 ── */
+function renderOverview(){
+  var el=document.getElementById('v4-ov'); if(!el) return;
+  var sub=document.getElementById('v4-ov-sub');
+  var cur=v4Agg(filterData(DATA)), base=v4Agg(v4Scope(getBaselineDates()));
+  var curL=Object.keys(cur).map(function(k){return cur[k];});
+  if(sub) sub.textContent='比較基準：'+getBaselineLabel()+'　·　成長率以「同店」計算（本期與基準期都有營業的門市）';
+  if(!curL.length){ el.innerHTML='<div class="v2-empty">所選條件沒有資料</div>'; return; }
+  var same=curL.filter(function(o){return base[o.store];}), hasBase=same.length>0;
+  var all=v4Met(v4Sum(curL));
+  var Cs=v4Met(v4Sum(same)), Bs=v4Met(v4Sum(same.map(function(o){return base[o.store];})));
+  var g={}; ['rev','cust','ticket','cupPrice','cupsPer'].forEach(function(k){ g[k]=hasBase?v4G(Cs[k],Bs[k]):null; });
+
+  // 分區
+  var zm={};
+  curL.forEach(function(o){ (zm[o.zone]=zm[o.zone]||[]).push(o); });
+  var zones=Object.keys(zm).map(function(z){
+    var l=zm[z], s=l.filter(function(o){return base[o.store];});
+    var c=v4Met(v4Sum(s)), b=v4Met(v4Sum(s.map(function(o){return base[o.store];})));
+    return {zone:z,stores:l.length,same:s.length,m:v4Met(v4Sum(l)),
+            gRev:s.length?v4G(c.rev,b.rev):null,gCust:s.length?v4G(c.cust,b.cust):null,gTicket:s.length?v4G(c.ticket,b.ticket):null};
+  }).sort(function(a,b){ return (b.gRev==null?-999:b.gRev)-(a.gRev==null?-999:a.gRev); });
+
+  // 一句結論
+  var bluf='本期店日均營收 <b>'+v4Money(all.rev)+' 元</b>';
+  if(hasBase && g.rev!=null){
+    var word=Math.abs(g.rev)<1?'持平':g.rev>0?'成長':'衰退';
+    var col=Math.abs(g.rev)<1?'var(--warn)':g.rev>0?'#28A745':'var(--danger)';
+    bluf+='，同店較'+baseShort()+' <b style="color:'+col+'">'+(g.rev>=0?'+':'')+g.rev.toFixed(1)+'%（'+word+'）</b>。';
+    var main=Math.abs(g.cust||0)>=Math.abs(g.ticket||0)?'來客':'客單價';
+    bluf+='變動主要來自<b>'+main+'</b>（來客 '+(g.cust>=0?'+':'')+g.cust.toFixed(1)+'%、客單價 '+(g.ticket>=0?'+':'')+g.ticket.toFixed(1)+'%）。';
+    var zg=zones.filter(function(z){return z.gRev!=null;});
+    if(zg.length>=2){
+      var top=zg[0], bot=zg[zg.length-1];
+      bluf+='分區最強 <b>'+v4Esc(top.zone)+'</b>（'+(top.gRev>=0?'+':'')+top.gRev.toFixed(1)+'%），最弱 <b>'+v4Esc(bot.zone)+'</b>（'+(bot.gRev>=0?'+':'')+bot.gRev.toFixed(1)+'%）。';
+    }
+  } else {
+    bluf+='。<span style="color:var(--text3)">找不到'+baseShort()+'的可比資料，無法計算成長率。</span>';
+  }
+
+  function card(l,v,u,gk){ return '<div class="c"><div class="l">'+l+'</div><div class="v">'+v+'<small>'+u+'</small></div><div class="d">'+v4Delta(g[gk])+'</div></div>'; }
+  var drv='<div class="v4-drv">'
+    +card('店日均營收',v4Money(all.rev),'元','rev')+'<span class="op">=</span>'
+    +card('店日均來客',Math.round(all.cust).toLocaleString(),'人','cust')+'<span class="op">×</span>'
+    +card('客單價',Math.round(all.ticket),'元','ticket')+'<span class="op">＝</span>'
+    +card('提杯數',all.cupsPer.toFixed(2),'杯/人','cupsPer')+'<span class="op">×</span>'
+    +card('杯單價',Math.round(all.cupPrice),'元','cupPrice')
+    +'</div>';
+
+  var rows=zones.map(function(z){
+    return '<tr><td class="tl"><b>'+v4Esc(z.zone)+'</b></td><td>'+z.stores+'</td><td class="tsep"><b>'+v4Money(z.m.rev)+'</b></td><td>'+v4Delta(z.gRev)+'</td><td>'+v4Delta(z.gCust)+'</td><td>'+v4Delta(z.gTicket)+'</td><td class="tsep">'+z.m.deliv.toFixed(1)+'%</td><td>'+z.m.disc.toFixed(1)+'%</td></tr>';
+  }).join('');
+  el.innerHTML='<div class="v4-bluf">'+bluf+'</div>'+drv
+    +'<div class="ch-table-wrap"><table class="ch-table"><thead><tr><th class="tl">分區</th><th>門市數</th><th class="tsep">店日均營收</th><th>營收 vs '+baseShort()+'</th><th>來客</th><th>客單價</th><th class="tsep">外送佔比</th><th>折扣率</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<div class="v2-note">同店 '+same.length+' 家可比（本期共 '+curL.length+' 家）。外送佔比＝(UberEats＋Foodpanda)÷營業淨額；折扣率＝折扣÷(淨額＋折扣)。</div>';
+}
+
+/* ── 待關注：自動列出需要先看的門市 ── */
+var WATCH={rev:-10,revHard:-20,cust:-10,ticket:-8,deliv:50,disc:20};
+var WATCH_FLAGS=[['rev','營收下滑'],['streak','連續三週下滑'],['cust','來客流失'],['ticket','客單下滑'],['deliv','外送依賴'],['disc','高折扣']];
+function v4Streak(){
+  var out={}; if(!ALL_DATES||!ALL_DATES.length||!LATEST_DATE) return out;
+  var end=internalToDate(LATEST_DATE,DATE_YEAR_MAP[LATEST_DATE]);
+  while(end.getDay()!==0) end=new Date(end.getFullYear(),end.getMonth(),end.getDate()-1);   // 最近一個完整週的週日
+  var wk=[0,1,2].map(function(i){
+    var e=new Date(end.getFullYear(),end.getMonth(),end.getDate()-7*i), s=new Date(e.getFullYear(),e.getMonth(),e.getDate()-6);
+    return [s.getTime(),e.getTime()];
+  });
+  var w={};
+  DATA.forEach(function(r){
+    if(!state.zones.has(r.zone)||!state.stores.has(r.store)) return;
+    var t=ugRowTime(r);
+    for(var i=0;i<3;i++) if(t>=wk[i][0]&&t<=wk[i][1]){ var o=w[r.store]||(w[r.store]=[[0,0],[0,0],[0,0]]); o[i][0]+=r.revenue; o[i][1]++; }
+  });
+  Object.keys(w).forEach(function(s){
+    var o=w[s]; if(!o.every(function(x){return x[1]>=6;})) return;
+    var a=o.map(function(x){return x[0]/x[1];});
+    if(a[0]<a[1]*0.97 && a[1]<a[2]*0.97) out[s]=true;      // 每週再掉 3% 以上才算
+  });
+  return out;
+}
+function v4WatchList(){
+  var cur=v4Agg(filterData(DATA)), base=v4Agg(v4Scope(getBaselineDates())), streak=v4Streak();
+  return Object.keys(cur).map(function(k){
+    var c=cur[k], b=base[k], m=v4Met(c), bm=b?v4Met(b):null;
+    var s={store:c.store,zone:c.zone,m:m,gRev:bm?v4G(m.rev,bm.rev):null,gCust:bm?v4G(m.cust,bm.cust):null,gTicket:bm?v4G(m.ticket,bm.ticket):null,flags:{},score:0};
+    if(s.gRev!=null&&s.gRev<=WATCH.rev){ s.flags.rev=true; s.score+=(s.gRev<=WATCH.revHard?3:2); }
+    if(streak[c.store]){ s.flags.streak=true; s.score+=2; }
+    if(s.gCust!=null&&s.gCust<=WATCH.cust){ s.flags.cust=true; s.score+=1; }
+    if(s.gTicket!=null&&s.gTicket<=WATCH.ticket){ s.flags.ticket=true; s.score+=1; }
+    if(m.deliv>=WATCH.deliv){ s.flags.deliv=true; s.score+=1; }
+    if(m.disc>=WATCH.disc){ s.flags.disc=true; s.score+=1; }
+    return s;
+  }).filter(function(s){return s.score>0;})
+    .sort(function(a,b){ return b.score-a.score || (a.gRev==null?0:a.gRev)-(b.gRev==null?0:b.gRev); });
+}
+function setWatchFlag(f){ window._watchFlag=(window._watchFlag===f)?null:f; renderWatch(); }
+function v4UpdateBadge(list){
+  var n=(list||v4WatchList()).length;
+  ['v4-watch-badge','v4-watch-badge-m'].forEach(function(id){ var b=document.getElementById(id); if(b){ b.textContent=n; b.hidden=!n; } });
+}
+function renderWatch(){
+  var el=document.getElementById('v4-watch'); if(!el) return;
+  var sub=document.getElementById('v4-watch-sub'); if(sub) sub.textContent='所選日期與門市範圍 · 比較基準：'+getBaselineLabel();
+  var list=v4WatchList(), total=new Set(filterData(DATA).map(function(r){return r.store;})).size;
+  v4UpdateBadge(list);
+  if(!total){ el.innerHTML='<div class="v2-empty">所選條件沒有資料</div>'; return; }
+  if(!list.length){ el.innerHTML='<div class="v2-empty">✅ <b>'+total+' 家門市都沒有觸發關注條件</b><br>條件：營收或來客較'+baseShort()+'下滑 10% 以上、客單下滑 8% 以上、連續三週下滑、外送佔比達 50%、折扣率達 20%</div>'; return; }
+  var f=window._watchFlag||null; if(f && !list.some(function(s){return s.flags[f];})) f=window._watchFlag=null;
+  var chips='<button type="button" class="v4-chip'+(!f?' on':'')+'" onclick="setWatchFlag(null)">全部 <b>'+list.length+'</b></button>'
+    +WATCH_FLAGS.map(function(x){ var n=list.filter(function(s){return s.flags[x[0]];}).length;
+      return n?'<button type="button" class="v4-chip'+(f===x[0]?' on':'')+'" onclick="setWatchFlag(\''+x[0]+'\')">'+x[1]+' <b>'+n+'</b></button>':''; }).join('');
+  var show=f?list.filter(function(s){return s.flags[f];}):list;
+  var rows=show.map(function(s){
+    var tags=WATCH_FLAGS.filter(function(x){return s.flags[x[0]];}).map(function(x){
+      var hard=(x[0]==='rev'&&s.gRev<=WATCH.revHard)||x[0]==='streak';
+      return '<span class="v4-flag '+(hard?'r':'y')+'">'+x[1]+'</span>'; }).join('');
+    return '<tr class="v4-row" onclick="openStoreDetail(\''+jsAttr_(s.store)+'\')"><td class="tl"><b>'+v4Esc(s.store)+'</b><div style="font-size:11px;color:var(--text3)">'+v4Esc(s.zone)+'</div></td>'
+      +'<td class="tl">'+tags+'</td><td class="tsep"><b>'+v4Money(s.m.rev)+'</b></td><td>'+v4Delta(s.gRev)+'</td><td>'+v4Delta(s.gCust)+'</td><td>'+v4Delta(s.gTicket)+'</td>'
+      +'<td class="tsep"'+(s.flags.deliv?' style="color:var(--danger);font-weight:600"':'')+'>'+s.m.deliv.toFixed(1)+'%</td><td'+(s.flags.disc?' style="color:var(--danger);font-weight:600"':'')+'>'+s.m.disc.toFixed(1)+'%</td></tr>';
+  }).join('');
+  el.innerHTML='<div class="v4-bluf"><b>'+total+'</b> 家門市中有 <b style="color:var(--danger)">'+list.length+'</b> 家需要關注，已依嚴重程度排序。點任一列可看該店明細。</div>'
+    +'<div class="v4-chips">'+chips+'</div>'
+    +'<div class="ch-table-wrap"><table class="ch-table"><thead><tr><th class="tl">門市</th><th class="tl">原因</th><th class="tsep">店日均營收</th><th>營收 vs '+baseShort()+'</th><th>來客</th><th>客單價</th><th class="tsep">外送佔比</th><th>折扣率</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<div class="v2-note">📌 條件：營收較'+baseShort()+'下滑 ≥10%（≥20% 標紅）· 來客下滑 ≥10% · 客單價下滑 ≥8% · 最近三個完整週每週再掉 3% 以上 · 外送佔比 ≥50% · 折扣率 ≥20%。門檻可調整。</div>';
+}
+
+/* ── 單店明細補充：與分區比較、渠道結構、星期別（一律以營業淨額計）── */
+function v4StoreExtra(store){
+  var el=document.getElementById('sd-extra'); if(!el) return;
+  var adSet=new Set(getActiveDates());
+  var sr=DATA.filter(function(r){return r.store===store&&adSet.has(r.date);}); if(!sr.length){ el.innerHTML=''; return; }
+  var zone=sr[0].zone, zr=DATA.filter(function(r){return r.zone===zone&&adSet.has(r.date);});
+  var sAvg=sr.reduce(function(a,r){return a+r.revenue;},0)/sr.length, zAvg=zr.reduce(function(a,r){return a+r.revenue;},0)/zr.length;
+  var t={onsite:0,odo:0,ub:0,fp:0,rev:0};
+  sr.forEach(function(r){ t.rev+=r.revenue; t.ub+=r.ub||0; t.fp+=r.fp||0; t.odo+=r.odo||0; t.onsite+=(r.onsite||Math.max(0,r.revenue-(r.ub||0)-(r.fp||0)-(r.odo||0))); });
+  var chs=[['現場',t.onsite,'var(--ch-onsite)'],['ODO',t.odo,'var(--ch-odo)'],['UberEats',t.ub,'var(--ch-ub)'],['Foodpanda',t.fp,'var(--ch-fp)']];
+  var sum=chs.reduce(function(a,c){return a+c[1];},0)||1;
+  var bar='<div class="chbar" style="height:30px;margin:6px 0 6px">'+chs.map(function(c){ var p=c[1]/sum*100; return p>0?'<div class="seg-c" style="width:'+p+'%;background:'+c[2]+'">'+(p>=9?p.toFixed(0)+'%':'')+'</div>':''; }).join('')+'</div>'
+    +'<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text2)">'+chs.map(function(c){ return '<span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+c[2]+';margin-right:5px"></i>'+c[0]+' '+(c[1]/sum*100).toFixed(1)+'%</span>'; }).join('')+'</div>';
+  var dn=['一','二','三','四','五','六','日'], sd=dn.map(function(){return [0,0];}), zd=dn.map(function(){return [0,0];});
+  function di(r){ return (internalToDate(r.date,r.year).getDay()+6)%7; }
+  sr.forEach(function(r){ var i=di(r); sd[i][0]+=r.revenue; sd[i][1]++; });
+  zr.forEach(function(r){ var i=di(r); zd[i][0]+=r.revenue; zd[i][1]++; });
+  var wk='<div class="ch-table-wrap"><table class="ch-table"><thead><tr><th class="tl">星期</th>'+dn.map(function(d){return '<th>週'+d+'</th>';}).join('')+'</tr></thead><tbody>'
+    +'<tr><td class="tl">本店日均</td>'+sd.map(function(x){return '<td><b>'+(x[1]?v4Money(x[0]/x[1]):'—')+'</b></td>';}).join('')+'</tr>'
+    +'<tr><td class="tl">vs 分區店均</td>'+sd.map(function(x,i){ return '<td>'+((x[1]&&zd[i][1])?v4Delta(v4G(x[0]/x[1],zd[i][0]/zd[i][1])):'—')+'</td>'; }).join('')+'</tr></tbody></table></div>';
+  var ratio=zAvg>0?sAvg/zAvg*100:null;
+  el.innerHTML='<div class="v4-sdh">與分區比較</div><div style="font-size:13px;color:var(--text2)">'+v4Esc(zone)+' 店日均 <b style="color:var(--text)">'+v4Money(zAvg)+' 元</b>，本店 <b style="color:var(--text)">'+v4Money(sAvg)+' 元</b>'+(ratio!=null?'，為分區平均的 <b style="color:'+(ratio>=100?'#28A745':'var(--danger)')+'">'+ratio.toFixed(0)+'%</b>':'')+'</div>'
+    +'<div class="v4-sdh">渠道結構（營業淨額）</div>'+bar
+    +'<div class="v4-sdh">星期別（營業淨額）</div>'+wk;
+}
+
+/* 各分頁由既有的渲染函式組合而成（區塊搬家後，一個函式可能服務多個分頁）*/
 function renderAll(){
-  if(state.page==='today')renderToday();
-  if(state.page==='weekly')renderWeekly();
-  if(state.page==='monthly')renderMonthly();
-  if(state.page==='trend')renderTrend();
-  if(state.page==='compare')renderCompare();
-  if(state.page==='target')renderTarget();
+  const p=state.page, run=f=>{ try{ f(); }catch(e){ console.error(e); } };
+  if(p==='today'){ run(renderToday); run(renderTrend); run(renderOverview); }
+  if(p==='weekly') run(renderWeekly);
+  if(p==='monthly') run(renderMonthly);
+  if(p==='watch') run(renderWatch);
+  if(p==='compare'){ run(renderToday); run(renderCompare); run(renderStoreCompare); }
+  if(p==='channel'){ run(renderToday); run(renderCompare); run(renderChannelMonthly); run(renderChannelCompare); }
+  if(p==='trend'){ run(renderTrend); run(renderWeeklyCompare); }
+  if(p==='target') run(renderTarget);
+  if(p!=='watch') run(v4UpdateBadge);
 }
 
 /* ══ MOBILE TAB ══ */
@@ -4727,7 +5000,7 @@ function doEnterUpload(){
         '<div class="v2-prog-wrap" id="v2-prog" style="display:none"></div>'+
         '<div class="v2-ach-row" id="v2-ach"></div>');
     }
-    var target = document.getElementById('page-target');
+    var target = document.getElementById('page-trend');      // 折扣效益 → 分析工具
     if(target && !document.getElementById('v2-disc-panel')){
       target.insertAdjacentHTML('beforeend',
         '<div class="chart-panel" id="v2-disc-panel">'+
@@ -4743,7 +5016,7 @@ function doEnterUpload(){
           '<div class="v2-note">📌 簡化歸因：未控制天氣／星期因素，僅供方向判讀。精確版需以「同星期×同天氣」基線剝離干擾。</div>'+
         '</div>');
     }
-    var trend = document.getElementById('page-trend');
+    var trend = document.getElementById('page-today');       // 會員概況 → 總覽
     if(trend && !document.getElementById('v2-member-fold')){
       trend.insertAdjacentHTML('beforeend',
         '<details class="v2-fold" id="v2-member-fold">'+
@@ -5113,7 +5386,7 @@ function v3DateErr(msg){
 }
 (function(){
   'use strict';
-  var LS='ugV3', VALID=['today','weekly','monthly','trend','compare','target'], entered=false;
+  var LS='ugV3', VALID=['today','weekly','monthly','watch','compare','channel','trend','target'], entered=false;
   var V=window.ugV3={};
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];}); }
@@ -5132,15 +5405,16 @@ function v3DateErr(msg){
   V.onEnter=function(){
     entered=true;
     var s=load(), h=location.hash.replace('#','');
+    if(s.basis==='equal'){ state.basis='equal'; document.querySelectorAll('[data-basis]').forEach(function(x){ x.classList.toggle('active',x.dataset.basis==='equal'); }); }
     var d=s.dim && document.querySelector('.dim-btn[data-dim="'+s.dim+'"]');
     if(d && state.dim!==s.dim) setDim(s.dim,d);
     var p=VALID.indexOf(h)>=0 ? h : (VALID.indexOf(s.page)>=0 ? s.page : null);
-    if(p && p!==state.page) switchPage(p,$('nav-'+p)); else V.onPage(state.page);
+    if(p && p!==state.page) switchPage(p); else { renderAll(); V.onPage(state.page); }
     var who=sessionStorage.getItem('ugWho')||''; if($('v3-um-who')) $('v3-um-who').textContent=who;
   };
   window.addEventListener('hashchange',function(){
     var h=location.hash.replace('#','');
-    if(entered && VALID.indexOf(h)>=0 && h!==state.page) switchPage(h,$('nav-'+h));
+    if(entered && VALID.indexOf(h)>=0 && h!==state.page) switchPage(h);
   });
   var _setDim=window.setDim;
   window.setDim=function(dim,btn){ save('dim',dim); return _setDim(dim,btn); };
