@@ -635,6 +635,11 @@ body:not(.ug-is-admin) .v3-admin{display:none !important;}
 .v4-chip:hover{border-color:var(--accent);}
 .v4-chip.on{background:var(--accent);border-color:var(--accent);color:#FDFCF9;}
 .v4-chip b{font-variant-numeric:tabular-nums;margin-left:2px;}
+.v4-chips-l{align-self:center;font-size:12px;color:var(--text3);margin-right:4px;white-space:nowrap;}
+.v4-dd-quick{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px;}
+.v4-dd-quick button{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:5px 12px;font-family:var(--font);font-size:12.5px;color:var(--text2);cursor:pointer;}
+.v4-dd-quick button.on{background:var(--accent);border-color:var(--accent);color:#FDFCF9;font-weight:600;}
+.v4-dd-quick select{flex:1;min-width:110px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:5px 10px;font-family:var(--font);font-size:12.5px;color:var(--text2);}
 .v4-flag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:10px;margin:1px 3px 1px 0;white-space:nowrap;font-weight:600;}
 .v4-flag.r{background:rgba(220,53,69,.10);color:var(--danger);}
 .v4-flag.y{background:rgba(255,193,7,.14);color:#8A6100;}
@@ -4730,6 +4735,34 @@ function v4Scope(dates){
 function v4Money(v){ return v>=10000?(v/10000).toFixed(1)+'萬':Math.round(v).toLocaleString(); }
 function v4Esc(s){ return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];}); }
 
+/* ── 門市對照：直營/加盟、督導。資料由後端在登入後回傳（stores），前端不內嵌任何名單 ── */
+var STORE_META={};
+function v4SetStoreMeta(list){
+  STORE_META={};
+  (list||[]).forEach(function(x){
+    var k=String(x.store||'').trim(); if(!k) return;
+    STORE_META[k]={type:String(x.type||'').trim(),sup:String(x.supervisor||'').trim()};
+  });
+  document.body.classList.toggle('v4-has-meta',v4HasMeta());
+}
+function v4HasMeta(){ for(var k in STORE_META) return true; return false; }
+function storeMeta(store){ return STORE_META[store]||{type:'',sup:''}; }
+function setOvGroup(g){ window._ovGroup=g; renderOverview(); }
+function setWatchSup(v){ window._watchSup=(window._watchSup===v)?null:v; renderWatch(); }
+// 門市選單的快速選取：直營／加盟／某位督導 → 直接套用到門市篩選，所有分頁一起生效
+function v4ApplyGroup(kind,val){
+  var dd=document.getElementById('store-dd'); if(!dd) return;
+  var n=0;
+  dd.querySelectorAll('.dropdown-item:not(.select-all)').forEach(function(it){
+    var m=storeMeta(it.dataset.storeId), ok=kind==='all'?true:kind==='type'?m.type===val:m.sup===val;
+    it.querySelector('input').checked=ok; if(ok) n++;
+  });
+  window._v4Group=(kind==='all'||!n)?null:{kind:kind,label:val,n:n};
+  dd.querySelectorAll('.v4-dd-quick button').forEach(function(b){ b.classList.toggle('on',kind==='type'?b.dataset.v===val:(kind==='all'&&b.dataset.v==='')); });
+  var sel=dd.querySelector('.v4-dd-quick select'); if(sel) sel.value=(kind==='sup'?val:'');
+  onStoreChange();
+}
+
 /* ── 總覽：一句結論 → 營收拆解（同店）→ 分區比較 ── */
 function renderOverview(){
   var el=document.getElementById('v4-ov'); if(!el) return;
@@ -4744,8 +4777,11 @@ function renderOverview(){
   var g={}; ['rev','cust','ticket','cupPrice','cupsPer'].forEach(function(k){ g[k]=hasBase?v4G(Cs[k],Bs[k]):null; });
 
   // 分區
+  var grp=v4HasMeta()?(window._ovGroup||'zone'):'zone';
+  var grpName=grp==='type'?'型態':grp==='sup'?'督導':'分區';
+  var keyOf=function(o){ return grp==='type'?(storeMeta(o.store).type||'未設定'):grp==='sup'?(storeMeta(o.store).sup||'未設定'):o.zone; };
   var zm={};
-  curL.forEach(function(o){ (zm[o.zone]=zm[o.zone]||[]).push(o); });
+  curL.forEach(function(o){ var k=keyOf(o); (zm[k]=zm[k]||[]).push(o); });
   var zones=Object.keys(zm).map(function(z){
     var l=zm[z], s=l.filter(function(o){return base[o.store];});
     var c=v4Met(v4Sum(s)), b=v4Met(v4Sum(s.map(function(o){return base[o.store];})));
@@ -4764,7 +4800,15 @@ function renderOverview(){
     var zg=zones.filter(function(z){return z.gRev!=null;});
     if(zg.length>=2){
       var top=zg[0], bot=zg[zg.length-1];
-      bluf+='分區最強 <b>'+v4Esc(top.zone)+'</b>（'+(top.gRev>=0?'+':'')+top.gRev.toFixed(1)+'%），最弱 <b>'+v4Esc(bot.zone)+'</b>（'+(bot.gRev>=0?'+':'')+bot.gRev.toFixed(1)+'%）。';
+      bluf+=grpName+'最強 <b>'+v4Esc(top.zone)+'</b>（'+(top.gRev>=0?'+':'')+top.gRev.toFixed(1)+'%），最弱 <b>'+v4Esc(bot.zone)+'</b>（'+(bot.gRev>=0?'+':'')+bot.gRev.toFixed(1)+'%）。';
+    }
+    if(v4HasMeta() && grp!=='type'){          // 直營、加盟分開看同店成長
+      var tg=['直營','加盟'].map(function(t){
+        var l=same.filter(function(o){return storeMeta(o.store).type===t;}); if(!l.length) return null;
+        var gg=v4G(v4Met(v4Sum(l)).rev, v4Met(v4Sum(l.map(function(o){return base[o.store];}))).rev);
+        return gg==null?null:t+'同店 '+(gg>=0?'+':'')+gg.toFixed(1)+'%';
+      }).filter(Boolean);
+      if(tg.length) bluf+='<span style="color:var(--text2)">（'+tg.join('、')+'）</span>';
     }
   } else {
     bluf+='。<span style="color:var(--text3)">找不到'+baseShort()+'的可比資料，無法計算成長率。</span>';
@@ -4782,8 +4826,10 @@ function renderOverview(){
   var rows=zones.map(function(z){
     return '<tr><td class="tl"><b>'+v4Esc(z.zone)+'</b></td><td>'+z.stores+'</td><td class="tsep"><b>'+v4Money(z.m.rev)+'</b></td><td>'+v4Delta(z.gRev)+'</td><td>'+v4Delta(z.gCust)+'</td><td>'+v4Delta(z.gTicket)+'</td><td class="tsep">'+z.m.deliv.toFixed(1)+'%</td><td>'+z.m.disc.toFixed(1)+'%</td></tr>';
   }).join('');
-  el.innerHTML='<div class="v4-bluf">'+bluf+'</div>'+drv
-    +'<div class="ch-table-wrap"><table class="ch-table"><thead><tr><th class="tl">分區</th><th>門市數</th><th class="tsep">店日均營收</th><th>營收 vs '+baseShort()+'</th><th>來客</th><th>客單價</th><th class="tsep">外送佔比</th><th>折扣率</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+  var gsw=v4HasMeta()?'<div class="v4-chips"><span class="v4-chips-l">比較維度</span>'+[['zone','分區'],['type','直營／加盟'],['sup','督導']].map(function(x){
+      return '<button type="button" class="v4-chip'+(grp===x[0]?' on':'')+'" onclick="setOvGroup(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>':'';
+  el.innerHTML='<div class="v4-bluf">'+bluf+'</div>'+drv+gsw
+    +'<div class="ch-table-wrap"><table class="ch-table"><thead><tr><th class="tl">'+grpName+'</th><th>門市數</th><th class="tsep">店日均營收</th><th>營收 vs '+baseShort()+'</th><th>來客</th><th>客單價</th><th class="tsep">外送佔比</th><th>折扣率</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
     +'<div class="v2-note">同店 '+same.length+' 家可比（本期共 '+curL.length+' 家）。外送佔比＝(UberEats＋Foodpanda)÷營業淨額；折扣率＝折扣÷(淨額＋折扣)。</div>';
 }
 
@@ -4815,7 +4861,7 @@ function v4WatchList(){
   var cur=v4Agg(filterData(DATA)), base=v4Agg(v4Scope(getBaselineDates())), streak=v4Streak();
   return Object.keys(cur).map(function(k){
     var c=cur[k], b=base[k], m=v4Met(c), bm=b?v4Met(b):null;
-    var s={store:c.store,zone:c.zone,m:m,gRev:bm?v4G(m.rev,bm.rev):null,gCust:bm?v4G(m.cust,bm.cust):null,gTicket:bm?v4G(m.ticket,bm.ticket):null,flags:{},score:0};
+    var s={store:c.store,zone:c.zone,meta:storeMeta(c.store),m:m,gRev:bm?v4G(m.rev,bm.rev):null,gCust:bm?v4G(m.cust,bm.cust):null,gTicket:bm?v4G(m.ticket,bm.ticket):null,flags:{},score:0};
     if(s.gRev!=null&&s.gRev<=WATCH.rev){ s.flags.rev=true; s.score+=(s.gRev<=WATCH.revHard?3:2); }
     if(streak[c.store]){ s.flags.streak=true; s.score+=2; }
     if(s.gCust!=null&&s.gCust<=WATCH.cust){ s.flags.cust=true; s.score+=1; }
@@ -4843,17 +4889,26 @@ function renderWatch(){
     +WATCH_FLAGS.map(function(x){ var n=list.filter(function(s){return s.flags[x[0]];}).length;
       return n?'<button type="button" class="v4-chip'+(f===x[0]?' on':'')+'" onclick="setWatchFlag(\''+x[0]+'\')">'+x[1]+' <b>'+n+'</b></button>':''; }).join('');
   var show=f?list.filter(function(s){return s.flags[f];}):list;
+  var supChips='';
+  if(v4HasMeta()){
+    var sc={}; list.forEach(function(s){ var k=s.meta.sup||'未設定'; sc[k]=(sc[k]||0)+1; });
+    var sup=window._watchSup||null; if(sup && !sc[sup]) sup=window._watchSup=null;
+    supChips='<div class="v4-chips"><span class="v4-chips-l">依督導</span>'+Object.keys(sc).sort(function(a,b){return sc[b]-sc[a];}).map(function(k){
+      return '<button type="button" class="v4-chip'+(sup===k?' on':'')+'" onclick="setWatchSup(\''+jsAttr_(k)+'\')">'+v4Esc(k)+' <b>'+sc[k]+'</b></button>'; }).join('')+'</div>';
+    if(sup) show=show.filter(function(s){ return (s.meta.sup||'未設定')===sup; });
+  }
   var rows=show.map(function(s){
     var tags=WATCH_FLAGS.filter(function(x){return s.flags[x[0]];}).map(function(x){
       var hard=(x[0]==='rev'&&s.gRev<=WATCH.revHard)||x[0]==='streak';
       return '<span class="v4-flag '+(hard?'r':'y')+'">'+x[1]+'</span>'; }).join('');
-    return '<tr class="v4-row" onclick="openStoreDetail(\''+jsAttr_(s.store)+'\')"><td class="tl"><b>'+v4Esc(s.store)+'</b><div style="font-size:11px;color:var(--text3)">'+v4Esc(s.zone)+'</div></td>'
+    return '<tr class="v4-row" onclick="openStoreDetail(\''+jsAttr_(s.store)+'\')"><td class="tl"><b>'+v4Esc(s.store)+'</b><div style="font-size:11px;color:var(--text3)">'+v4Esc([s.zone,s.meta.type,s.meta.sup].filter(Boolean).join(' · '))+'</div></td>'
       +'<td class="tl">'+tags+'</td><td class="tsep"><b>'+v4Money(s.m.rev)+'</b></td><td>'+v4Delta(s.gRev)+'</td><td>'+v4Delta(s.gCust)+'</td><td>'+v4Delta(s.gTicket)+'</td>'
       +'<td class="tsep"'+(s.flags.deliv?' style="color:var(--danger);font-weight:600"':'')+'>'+s.m.deliv.toFixed(1)+'%</td><td'+(s.flags.disc?' style="color:var(--danger);font-weight:600"':'')+'>'+s.m.disc.toFixed(1)+'%</td></tr>';
   }).join('');
   el.innerHTML='<div class="v4-bluf"><b>'+total+'</b> 家門市中有 <b style="color:var(--danger)">'+list.length+'</b> 家需要關注，已依嚴重程度排序。點任一列可看該店明細。</div>'
-    +'<div class="v4-chips">'+chips+'</div>'
-    +'<div class="ch-table-wrap"><table class="ch-table"><thead><tr><th class="tl">門市</th><th class="tl">原因</th><th class="tsep">店日均營收</th><th>營收 vs '+baseShort()+'</th><th>來客</th><th>客單價</th><th class="tsep">外送佔比</th><th>折扣率</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<div class="v4-chips">'+(supChips?'<span class="v4-chips-l">依原因</span>':'')+chips+'</div>'+supChips
+    +(show.length?'':'<div class="v2-empty">這個組合下沒有需要關注的門市</div>')
+    +'<div class="ch-table-wrap"'+(show.length?'':' hidden')+'><table class="ch-table"><thead><tr><th class="tl">門市</th><th class="tl">原因</th><th class="tsep">店日均營收</th><th>營收 vs '+baseShort()+'</th><th>來客</th><th>客單價</th><th class="tsep">外送佔比</th><th>折扣率</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
     +'<div class="v2-note">📌 條件：營收較'+baseShort()+'下滑 ≥10%（≥20% 標紅）· 來客下滑 ≥10% · 客單價下滑 ≥8% · 最近三個完整週每週再掉 3% 以上 · 外送佔比 ≥50% · 折扣率 ≥20%。門檻可調整。</div>';
 }
 
@@ -4878,7 +4933,8 @@ function v4StoreExtra(store){
     +'<tr><td class="tl">本店日均</td>'+sd.map(function(x){return '<td><b>'+(x[1]?v4Money(x[0]/x[1]):'—')+'</b></td>';}).join('')+'</tr>'
     +'<tr><td class="tl">vs 分區店均</td>'+sd.map(function(x,i){ return '<td>'+((x[1]&&zd[i][1])?v4Delta(v4G(x[0]/x[1],zd[i][0]/zd[i][1])):'—')+'</td>'; }).join('')+'</tr></tbody></table></div>';
   var ratio=zAvg>0?sAvg/zAvg*100:null;
-  el.innerHTML='<div class="v4-sdh">與分區比較</div><div style="font-size:13px;color:var(--text2)">'+v4Esc(zone)+' 店日均 <b style="color:var(--text)">'+v4Money(zAvg)+' 元</b>，本店 <b style="color:var(--text)">'+v4Money(sAvg)+' 元</b>'+(ratio!=null?'，為分區平均的 <b style="color:'+(ratio>=100?'#28A745':'var(--danger)')+'">'+ratio.toFixed(0)+'%</b>':'')+'</div>'
+  var mt=storeMeta(store), mtLine=(mt.type||mt.sup)?'<div style="font-size:12.5px;color:var(--text2);margin-top:12px">'+[mt.type?'型態：<b style="color:var(--text)">'+v4Esc(mt.type)+'</b>':'',mt.sup?'督導：<b style="color:var(--text)">'+v4Esc(mt.sup)+'</b>':''].filter(Boolean).join('　·　')+'</div>':'';
+  el.innerHTML=mtLine+'<div class="v4-sdh">與分區比較</div><div style="font-size:13px;color:var(--text2)">'+v4Esc(zone)+' 店日均 <b style="color:var(--text)">'+v4Money(zAvg)+' 元</b>，本店 <b style="color:var(--text)">'+v4Money(sAvg)+' 元</b>'+(ratio!=null?'，為分區平均的 <b style="color:'+(ratio>=100?'#28A745':'var(--danger)')+'">'+ratio.toFixed(0)+'%</b>':'')+'</div>'
     +'<div class="v4-sdh">渠道結構（營業淨額）</div>'+bar
     +'<div class="v4-sdh">星期別（營業淨額）</div>'+wk;
 }
@@ -5259,6 +5315,7 @@ window.GAS_URL = 'https://script.google.com/macros/s/AKfycbz0nZpHKf6RFcCiZJAV5ZK
     return o;
   }
   function applyData(r){
+    if(typeof v4SetStoreMeta==='function') v4SetStoreMeta(r.stores);
     DATA = ugKeyDates((r.rows||[]).map(normRow).filter(function(x){return x.store && x.revenue>0;}));
     window.MEMBER_DATA = (r.members||[]).filter(function(m){return m.week;});
     rebuildMeta(); buildDropdowns();
@@ -5451,6 +5508,8 @@ function v3DateErr(msg){
       $('zone-btn').classList.toggle('is-filtered',zf);
       $('store-btn').classList.toggle('is-filtered',sf);
       $('v3-reset').hidden=!(zf||sf);
+      var g=window._v4Group;          // 以直營／加盟／督導選取時，按鈕直接顯示該群組名稱
+      if(g){ if(state.stores.size===g.n) $('store-label').textContent=g.label+' ('+g.n+')'; else window._v4Group=null; }
     }catch(e){}
   }
   var _upd=window.updateLabels;
@@ -5475,6 +5534,17 @@ function v3DateErr(msg){
     var sr=document.createElement('div'); sr.className='v3-dd-search';
     sr.innerHTML='<input type="search" id="v3-store-q" placeholder="搜尋門市名稱…" aria-label="搜尋門市" autocomplete="off">';
     dd.insertBefore(sr,dd.firstChild);
+    window._v4Group=null;
+    if(typeof v4HasMeta==='function' && v4HasMeta()){
+      var sups={}; items.forEach(function(it){ var p=storeMeta(it.dataset.storeId).sup; if(p) sups[p]=1; });
+      var qk=document.createElement('div'); qk.className='v4-dd-quick';
+      qk.innerHTML='<button type="button" class="on" data-v="">全部</button><button type="button" data-v="直營">直營</button><button type="button" data-v="加盟">加盟</button>'
+        +'<select aria-label="依督導選取"><option value="">依督導…</option>'+Object.keys(sups).sort().map(function(p){ return '<option value="'+esc(p)+'">'+esc(p)+'</option>'; }).join('')+'</select>';
+      [].forEach.call(qk.querySelectorAll('button'),function(b){ b.addEventListener('click',function(e){ e.stopPropagation(); v4ApplyGroup(b.dataset.v?'type':'all',b.dataset.v); }); });
+      qk.querySelector('select').addEventListener('change',function(e){ e.stopPropagation(); v4ApplyGroup(this.value?'sup':'all',this.value); });
+      sr.appendChild(qk);
+    }
+    if(!dd._v4cap){ dd._v4cap=true; dd.addEventListener('change',function(e){ if(e.target && e.target.type==='checkbox') window._v4Group=null; },true); }
     var heads=[];
     zs.forEach(function(z){
       var h=document.createElement('div'); h.className='v3-dd-group';
