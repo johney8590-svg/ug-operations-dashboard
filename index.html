@@ -463,17 +463,191 @@ body.ug-is-admin .ug-admin-only{display:inline;}
 #ugNavUser .who{font-weight:600;color:var(--text);}
 #ugNavUser .links{margin-top:6px;}
 #ugNavUser a{color:var(--accent);cursor:pointer;font-weight:600;margin-right:12px;text-decoration:none;}
+
+/* ════════════════════════════════════════════
+   v3 介面與使用體驗優化（2026-12）
+════════════════════════════════════════════ */
+[hidden]{display:none !important;}
+.v3-ic{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+button,.nav-item,.dropdown-item,.dr-shortcut{-webkit-tap-highlight-color:transparent;}
+
+/* 側欄 */
+.nav-section{font-size:11px;}
+.nav-item.active{background:rgba(45,80,22,.09);color:var(--accent);font-weight:600;box-shadow:inset 3px 0 0 var(--accent);}
+.nav-item .v3-tag{margin-left:auto;font-size:10.5px;color:var(--text3);border:1px solid var(--border2);border-radius:10px;padding:1px 7px;font-weight:400;}
+.nav-footer{line-height:1.6;}
+.nav-footer.is-stale{color:var(--warn);}
+.nav-footer.is-stale .pulse{background:var(--warn);animation:none;}
+
+/* 篩選列 */
+.multi-select-btn,.date-range-btn{min-height:34px;}
+.multi-select-btn.is-filtered{border-color:var(--accent);color:var(--accent);background:rgba(45,80,22,.06);font-weight:600;}
+.v3-reset{background:transparent;border:0;color:var(--text2);font-family:var(--font);font-size:12.5px;cursor:pointer;padding:6px 8px;border-radius:6px;white-space:nowrap;}
+.v3-reset:hover{color:var(--danger);background:rgba(220,53,69,.06);}
+.v3-user-btn,.v3-break{display:none;}
+#store-dd{min-width:250px;max-height:min(62vh,520px);}
+.v3-dd-search{position:sticky;top:-6px;z-index:2;background:var(--bg2);padding:6px 4px 8px;}
+.v3-dd-search input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-family:var(--font);font-size:13px;color:var(--text);}
+.v3-dd-search input:focus{outline:none;border-color:var(--accent);}
+.v3-dd-group{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 10px 5px;font-size:11.5px;font-weight:600;color:var(--text3);cursor:pointer;user-select:none;}
+.v3-dd-group .act{font-weight:400;color:var(--accent);}
+.v3-dd-group:hover .act{text-decoration:underline;}
+.v3-dd-empty{padding:18px 10px;text-align:center;color:var(--text3);font-size:13px;}
+.dr-range-note.err{color:var(--danger);font-weight:600;}
+
+/* 資料新鮮度提醒 */
+.v3-stale{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(255,193,7,.10);border:1px solid rgba(255,193,7,.38);color:#7A5600;border-radius:8px;padding:9px 14px;font-size:13px;margin-bottom:14px;}
+.v3-stale b{font-variant-numeric:tabular-nums;}
+.v3-stale a{margin-left:auto;color:var(--accent);font-weight:600;cursor:pointer;white-space:nowrap;}
+
+/* 頁內快速跳轉 */
+#v3-jump{position:sticky;top:-20px;z-index:20;display:flex;gap:6px;overflow-x:auto;margin:-20px -24px 16px;padding:10px 24px;background:var(--bg);border-bottom:1px solid var(--border);scrollbar-width:none;}
+#v3-jump::-webkit-scrollbar{display:none;}
+.v3-jchip{flex-shrink:0;background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:5px 13px;font-family:var(--font);font-size:12.5px;color:var(--text2);cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s;}
+.v3-jchip:hover{border-color:var(--accent);color:var(--text);}
+.v3-jchip.on{background:var(--accent);border-color:var(--accent);color:#FDFCF9;font-weight:600;}
+.chart-panel,details.v2-fold,.v2-prog-wrap{scroll-margin-top:58px;}
+
+/* 回頂端 */
+#v3-top{position:fixed;right:22px;bottom:22px;width:40px;height:40px;border-radius:50%;background:var(--bg2);border:1px solid var(--border2);color:var(--text2);display:none;align-items:center;justify-content:center;cursor:pointer;z-index:400;box-shadow:0 2px 8px rgba(44,44,44,.08);}
+#v3-top.show{display:flex;}
+#v3-top:hover{border-color:var(--accent);color:var(--accent);}
+
+/* 帳號選單（手機） */
+#v3-backdrop{display:none;position:fixed;inset:0;background:rgba(44,44,44,.38);z-index:990;}
+#v3-user-menu{display:none;position:fixed;left:0;right:0;bottom:0;z-index:999;background:var(--bg2);border-top:1px solid var(--border);border-radius:16px 16px 0 0;padding:18px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(44,44,44,.10);font-family:var(--font);}
+#v3-user-menu.open{display:block;}
+#v3-user-menu .who{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--text);padding:0 4px 4px;}
+#v3-user-menu .fresh{font-size:12.5px;color:var(--text3);padding:0 4px 12px;border-bottom:1px solid var(--border);margin-bottom:6px;}
+#v3-user-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;background:transparent;border:0;font-family:var(--font);font-size:15px;color:var(--text);cursor:pointer;padding:0 4px;text-align:left;}
+#v3-user-menu button.danger{color:var(--danger);}
+body:not(.ug-is-admin) .v3-admin{display:none !important;}
+#ugUserBar{display:none !important;}
+
+/* 版面與可讀性 */
+.kpi-row{grid-template-columns:repeat(3,1fr);}
+@media (min-width:1400px){.kpi-row{grid-template-columns:repeat(6,1fr);}}
+.kpi-label{font-size:12px;letter-spacing:.03em;}
+.kpi-sub{font-size:12px;line-height:1.5;}
+.chart-sub{font-size:12px;line-height:1.55;}
+.chart-header{flex-wrap:wrap;gap:10px 14px;}
+.chart-header>*{min-width:0;}
+.rank-sort-btn,.rank-view-btn,.ch-metric-btn,.ch-key-btn,.dim-btn{white-space:nowrap;}
+.rank-card{cursor:pointer;border-radius:8px;}
+.rc-zone{font-size:10.5px;}
+.ch-table th{font-size:11.5px;letter-spacing:.02em;text-transform:none;}
+.ch-num-lbl{font-size:11px;}
+.section-title{text-transform:none;letter-spacing:.04em;font-size:12.5px;}
+.chart-panel input[type=date],.chart-panel select{min-height:34px;}
+.chart-panel input[type=date]:focus,.chart-panel select:focus{outline:none;border-color:var(--accent) !important;}
+.v3-print-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--accent);color:var(--accent);border-radius:4px;padding:7px 14px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;}
+.v3-print-btn:hover{background:rgba(45,80,22,.06);}
+.v3-print-btn .v3-ic{width:16px;height:16px;}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important;}}
+
+/* ── 手機版 ── */
+@media (max-width:768px){
+  body{height:100dvh;}
+  .mobile-tab-bar{width:auto;}
+  .mobile-tab-item{min-width:0;padding:6px 2px;}
+  .mobile-tab-icon{display:flex;}
+  .mobile-tab-icon .v3-ic{width:22px;height:22px;}
+  .mobile-tab-label{font-size:11.5px;white-space:nowrap;}
+
+  /* 頁首：第一列 標題＋指標＋帳號；第二列 篩選 */
+  header{flex-wrap:wrap;overflow:visible;padding:8px 12px 10px;gap:8px;min-height:0;}
+  .header-title{display:block;order:0;flex:1;min-width:0;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dim-switcher{order:1;margin-left:0;flex-shrink:0;}
+  .dim-btn{padding:6px 9px;font-size:12px;}
+  .v3-user-btn{order:2;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex-shrink:0;border-radius:50%;background:var(--bg3);border:1px solid var(--border);color:var(--text2);cursor:pointer;}
+  .v3-break{order:3;display:block;flex-basis:100%;height:0;}
+  header .filter-group{order:4;flex:1 1 0;min-width:0;}
+  header .filter-group:has(#dr-wrap){flex:1.5 1 0;}
+  .date-range-wrap,.multi-select-wrapper{width:100%;min-width:0;}
+  .date-range-btn,.multi-select-btn{width:100%;min-height:40px;font-size:13px;padding:6px 10px;justify-content:space-between;}
+  #dr-display,#zone-label,#store-label{max-width:none;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .v3-reset{order:5;padding:6px 4px;}
+
+  /* 底部面板 */
+  body:has(.dropdown.open,.date-range-panel.open,#v3-user-menu.open) #v3-backdrop{display:block;}
+  .dropdown{max-height:72dvh;overflow-y:auto;width:100%;min-width:0;}
+  #store-dd{min-width:0;max-height:72dvh;}
+  .dropdown-item{min-height:46px;font-size:15px;}
+  .dropdown-item input[type=checkbox]{width:18px;height:18px;}
+  .v3-dd-search{top:-16px;padding:10px 0;}
+  .dr-shortcut{padding:8px 14px;font-size:13px;}
+  .dr-apply{padding:12px;font-size:15px;}
+  input[type=date],input[type=text],input[type=password],input[type=search],select{font-size:16px !important;}
+
+  #v3-jump{top:-14px;margin:-14px -14px 12px;padding:8px 14px;}
+  #v3-top{right:14px;bottom:calc(70px + env(safe-area-inset-bottom));}
+
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .kpi-card{padding:13px 14px;}
+  .chart-header>div:first-child{flex:1 1 100%;}
+  .chart-header>div:not(:first-child){max-width:100%;flex-wrap:wrap;}
+  .v3-print-btn{display:none;}
+
+  .ch-table th.tl:first-child,.ch-table td.tl:first-child{position:sticky;left:0;z-index:1;background:var(--bg2);box-shadow:1px 0 0 var(--border);}
+  .ch-table th.tl:first-child{background:var(--bg3);z-index:3;}
+  .ch-table tbody tr:nth-child(even) td.tl:first-child{background:#FBFAF6;}
+
+  #storeDetailModal{padding:0 !important;align-items:flex-end !important;}
+  #storeDetailModal>div{border-radius:16px 16px 0 0 !important;max-height:92dvh !important;padding:18px 16px calc(18px + env(safe-area-inset-bottom)) !important;}
+  #ugAcctPanel{padding-top:0;align-items:flex-end;}
+  #ugAcctPanel .panel{width:100%;max-width:100%;border-radius:16px 16px 0 0;}
+}
+
+/* ── 列印（週報／月報存 PDF）── */
+@media print{
+  @page{size:A4;margin:12mm;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  nav,header,.mobile-tab-bar,#v3-jump,#v3-top,#v3-stale,#v3-backdrop,#v3-user-menu,.v3-print-btn,.data-info-bar,#ugAuth,#pw-overlay{display:none !important;}
+  html,body{height:auto !important;overflow:visible !important;background:#fff !important;}
+  body{display:block !important;}
+  main,.content{display:block !important;overflow:visible !important;height:auto !important;}
+  .content{padding:0 !important;}
+  .chart-panel{border:0 !important;padding:0 !important;margin-bottom:10px;}
+  canvas{max-width:100% !important;}
+  tr,.kpi-card,.grid-2>div{break-inside:avoid;}
+  .v2-anim{animation:none !important;}
+}
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="v3i-today" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+  <symbol id="v3i-weekly" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 15h10"/></symbol>
+  <symbol id="v3i-monthly" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17.5h2M14 17.5h2"/></symbol>
+  <symbol id="v3i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="v3i-compare" viewBox="0 0 24 24"><path d="M5 21V10M12 21V4M19 21v-7"/></symbol>
+  <symbol id="v3i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="v3i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="v3i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="v3i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3M7 14h10v7H7z"/></symbol>
+  <symbol id="v3i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="v3i-logout" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 011 1v14a1 1 0 01-1 1h-4M10 16l4-4-4-4M14 12H4"/></symbol>
+</svg>
+<div id="v3-backdrop"></div>
+<div id="v3-user-menu" onclick="event.stopPropagation()">
+  <div class="who"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-user"/></svg><span id="v3-um-who"></span></div>
+  <div class="fresh" id="v3-um-fresh"></div>
+  <button type="button" onclick="ugV3.closeUserMenu();checkPassword()"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-upload"/></svg>更新資料</button>
+  <button type="button" class="v3-admin" onclick="ugV3.closeUserMenu();ugOpenAcct()"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-user"/></svg>帳號管理</button>
+  <button type="button" class="danger" onclick="ugLogout()"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-logout"/></svg>登出</button>
+</div>
+<button type="button" id="v3-top" aria-label="回到頂端" onclick="document.getElementById('v3-content').scrollTo({top:0,behavior:'smooth'})"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-up"/></svg></button>
 
 <div id="ugAuth">
   <div class="card" id="ugAuthCard">
     <h1>UG 營運系統</h1>
     <div class="sub">聯發國際 · 營運監控儀表板</div>
-    <form id="ugLoginForm" autocomplete="off">
-      <label>帳號</label><input id="ugU" type="text" autocapitalize="none">
-      <label>密碼</label><input id="ugP" type="password">
+    <form id="ugLoginForm">
+      <label for="ugU">帳號</label><input id="ugU" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username">
+      <label for="ugP">密碼</label><input id="ugP" type="password" autocomplete="current-password">
       <button id="ugBtn" type="submit">登入</button>
       <div class="err" id="ugErr"></div>
     </form>
@@ -502,19 +676,21 @@ body.ug-is-admin .ug-admin-only{display:inline;}
 <nav>
   <div class="nav-logo"><div class="brand">UG 茶飲</div><div class="sub">Operations Dashboard</div></div>
   <div class="nav-section">資料</div>
-  <div class="nav-item" id="nav-upload" onclick="checkPassword()"><span style="width:20px;text-align:center">🔒</span> 更新資料</div>
+  <div class="nav-item" id="nav-upload" onclick="checkPassword()"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-upload"/></svg><span>更新資料</span><span class="v3-tag">管理員</span></div>
   <div class="nav-section">分析</div>
-  <div class="nav-item active" id="nav-today" onclick="switchPage('today',this)"><span style="width:20px;text-align:center">📑</span> 今日現況</div>
-  <div class="nav-item" id="nav-weekly" onclick="switchPage('weekly',this)"><span style="width:20px;text-align:center">📅</span> 週報</div>
-  <div class="nav-item" id="nav-monthly" onclick="switchPage('monthly',this)"><span style="width:20px;text-align:center">📆</span> 月報</div>
-  <div class="nav-item" id="nav-trend" onclick="switchPage('trend',this)"><span style="width:20px;text-align:center">📈</span> 趨勢分析</div>
-  <div class="nav-item" id="nav-compare" onclick="switchPage('compare',this)"><span style="width:20px;text-align:center">📊</span> 門市對比</div>
-      <div class="nav-item" id="nav-target" onclick="switchPage('target',this)"><span style="width:20px;text-align:center">🎯</span> 目標缺口</div>
-  <div class="nav-footer"><span class="pulse"></span>真實營運資料 · 登入連動</div>
+  <div class="nav-item active" id="nav-today" onclick="switchPage('today',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-today"/></svg><span>今日現況</span></div>
+  <div class="nav-item" id="nav-weekly" onclick="switchPage('weekly',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-weekly"/></svg><span>週報</span></div>
+  <div class="nav-item" id="nav-monthly" onclick="switchPage('monthly',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-monthly"/></svg><span>月報</span></div>
+  <div class="nav-item" id="nav-trend" onclick="switchPage('trend',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-trend"/></svg><span>趨勢分析</span></div>
+  <div class="nav-item" id="nav-compare" onclick="switchPage('compare',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-compare"/></svg><span>門市對比</span></div>
+      <div class="nav-item" id="nav-target" onclick="switchPage('target',this)"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-target"/></svg><span>目標缺口</span></div>
+  <div class="nav-footer" id="v3-fresh-nav"><span class="pulse"></span>真實營運資料 · 登入連動</div>
 </nav>
 <main>
   <header>
     <div class="header-title" id="page-title">今日現況</div>
+    <button type="button" class="v3-user-btn" id="v3-user-btn" aria-label="帳號選單" onclick="event.stopPropagation();ugV3.toggleUserMenu()"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-user"/></svg></button>
+    <i class="v3-break"></i>
     <div class="hdr-divider"></div>
     <div class="filter-group">
       <span class="filter-label">日期</span>
@@ -555,13 +731,16 @@ body.ug-is-admin .ug-admin-only{display:inline;}
         <div class="dropdown" id="store-dd"></div>
       </div>
     </div>
-    <div class="dim-switcher">
-      <button class="dim-btn active" onclick="setDim('revenue',this)">營業淨額</button>
-      <button class="dim-btn" onclick="setDim('cups',this)">銷售杯數</button>
-      <button class="dim-btn" onclick="setDim('customers',this)">來客數</button>
+    <button type="button" class="v3-reset" id="v3-reset" onclick="ugV3.resetFilters()" hidden>✕ 重設篩選</button>
+    <div class="dim-switcher" role="group" aria-label="分析指標">
+      <button class="dim-btn active" data-dim="revenue" onclick="setDim('revenue',this)">營業淨額</button>
+      <button class="dim-btn" data-dim="cups" onclick="setDim('cups',this)">銷售杯數</button>
+      <button class="dim-btn" data-dim="customers" onclick="setDim('customers',this)">來客數</button>
     </div>
   </header>
-  <div class="content">
+  <div class="content" id="v3-content">
+    <div id="v3-jump" hidden></div>
+    <div id="v3-stale" hidden></div>
     <!-- UPLOAD -->
     <div class="tab-page" id="page-upload">
 
@@ -838,6 +1017,7 @@ body.ug-is-admin .ug-admin-only{display:inline;}
             <div class="chart-title">📅 上週 vs 上上週 業績分析</div>
             <div class="chart-sub" id="weekly-sub">自動取最近兩個完整週（週一～週日）· 先看整體再看分區</div>
           </div>
+          <button type="button" class="v3-print-btn" onclick="window.print()"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-print"/></svg>列印 / 存成 PDF</button>
         </div>
         <!-- 重點大字卡 -->
         <div id="weekly-cards" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px"></div>
@@ -868,6 +1048,7 @@ body.ug-is-admin .ug-admin-only{display:inline;}
             <div class="chart-title">📆 月報 · 上月 vs 上上月</div>
             <div class="chart-sub" id="monthly-sub">自動取最近兩個完整月 · 結論先行 → 驅動拆解 → 分區/門市 → 行動</div>
           </div>
+          <button type="button" class="v3-print-btn" onclick="window.print()"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-print"/></svg>列印 / 存成 PDF</button>
         </div>
         <div id="monthly-bluf" style="border-left:3px solid var(--accent);background:var(--bg3);border-radius:0 10px 10px 0;padding:12px 16px;margin:8px 0 14px;font-size:13px;line-height:1.8;color:var(--text)"></div>
         <div id="monthly-cards" style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px"></div>
@@ -961,27 +1142,27 @@ body.ug-is-admin .ug-admin-only{display:inline;}
 
 <nav class="mobile-tab-bar">
   <div class="mobile-tab-item active" id="mtab-today" onclick="mobileTab('today',this)">
-    <span class="mobile-tab-icon">📊</span>
+    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-today"/></svg></span>
     <span class="mobile-tab-label">今日現況</span>
   </div>
   <div class="mobile-tab-item" id="mtab-weekly" onclick="mobileTab('weekly',this)">
-    <span class="mobile-tab-icon">📅</span>
+    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-weekly"/></svg></span>
     <span class="mobile-tab-label">週報</span>
   </div>
   <div class="mobile-tab-item" id="mtab-monthly" onclick="mobileTab('monthly',this)">
-    <span class="mobile-tab-icon">📆</span>
+    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-monthly"/></svg></span>
     <span class="mobile-tab-label">月報</span>
   </div>
   <div class="mobile-tab-item" id="mtab-trend" onclick="mobileTab('trend',this)">
-    <span class="mobile-tab-icon">📈</span>
+    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-trend"/></svg></span>
     <span class="mobile-tab-label">趨勢分析</span>
   </div>
   <div class="mobile-tab-item" id="mtab-compare" onclick="mobileTab('compare',this)">
-    <span class="mobile-tab-icon">📋</span>
+    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-compare"/></svg></span>
     <span class="mobile-tab-label">門市對比</span>
   </div>
   <div class="mobile-tab-item" id="mtab-target" onclick="mobileTab('target',this)">
-    <span class="mobile-tab-icon">🎯</span>
+    <span class="mobile-tab-icon"><svg class="v3-ic" aria-hidden="true"><use href="#v3i-target"/></svg></span>
     <span class="mobile-tab-label">目標缺口</span>
   </div>
 </nav>
@@ -1299,8 +1480,8 @@ function computeShortcut(key){
   const yr = latestDataDate.getFullYear();
   if(key==='cur-month') return{start:new Date(yr,mo,1),end:new Date(yr,mo+1,0)};
   if(key==='last-month') return{start:new Date(yr,mo-1,1),end:new Date(yr,mo,0)};
-  if(key==='last7'){const e=new Date(latest),s=new Date(latest);s.setDate(s.getDate()-6);return{start:s,end:e};}
-  if(key==='last30'){const e=new Date(latest),s=new Date(latest);s.setDate(s.getDate()-29);return{start:s,end:e};}
+  if(key==='last7'){const e=new Date(latestDataDate),s=new Date(latestDataDate);s.setDate(s.getDate()-6);return{start:s,end:e};}
+  if(key==='last30'){const e=new Date(latestDataDate),s=new Date(latestDataDate);s.setDate(s.getDate()-29);return{start:s,end:e};}
   if(key==='all') return{start:internalToDate(ALL_DATES[0]),end:internalToDate(ALL_DATES[ALL_DATES.length-1])};
 }
 function getActiveDates(){
@@ -1340,9 +1521,9 @@ function applyShortcut(el){
 function applyCustomRange(){
   const sv=document.getElementById('dr-start').value;
   const ev=document.getElementById('dr-end').value;
-  if(!sv||!ev){alert('請選擇開始與結束日期');return;}
+  if(!sv||!ev){v3DateErr('請選擇開始與結束日期');return;}
   const s=inputToDate(sv),e=inputToDate(ev);
-  if(s>e){alert('開始日期不能晚於結束日期');return;}
+  if(s>e){v3DateErr('開始日期不能晚於結束日期');return;}
   state.dateStart=s;state.dateEnd=e;state.activeShortcut='custom';
   document.querySelectorAll('.dr-shortcut').forEach(b=>b.classList.remove('active'));
   updateDRDisplay();
@@ -1440,7 +1621,7 @@ document.getElementById('store-btn').addEventListener('click',e=>{e.stopPropagat
 document.getElementById('zone-dd').addEventListener('click',e=>e.stopPropagation());
 document.getElementById('store-dd').addEventListener('click',e=>e.stopPropagation());
 function closeAll(){['zone-dd','store-dd','dr-panel'].forEach(id=>document.getElementById(id).classList.remove('open'));}
-document.addEventListener('click',()=>closeAll());
+document.addEventListener('click',()=>{closeAll();if(window.ugV3)ugV3.closeUserMenu();});
 
 /* ══ PAGE / DIM ══ */
 const PAGE_TITLES={upload:'更新資料',today:'今日現況',weekly:'週報',monthly:'月報',trend:'趨勢分析',compare:'門市對比',target:'目標缺口'};
@@ -1453,8 +1634,11 @@ function switchPage(p,el){
   document.getElementById('page-title').textContent=PAGE_TITLES[p];
   // 同步底部 tab bar
   const mTab=document.getElementById('mtab-'+p);
-  if(mTab){ document.querySelectorAll('.mobile-tab-item').forEach(t=>t.classList.remove('active')); mTab.classList.add('active'); }
+  document.querySelectorAll('.mobile-tab-item').forEach(t=>t.classList.remove('active'));
+  if(mTab) mTab.classList.add('active');
+  const sc=document.getElementById('v3-content'); if(sc) sc.scrollTop=0;
   renderAll();
+  if(window.ugV3) ugV3.onPage(p);
 }
 function setDim(dim,btn){state.dim=dim;document.querySelectorAll('.dim-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderAll();}
 function toggleTrendCh(k){
@@ -1589,14 +1773,14 @@ function renderWeekly(){
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{labels:{boxWidth:11,color:'#6B6B6B'}},datalabels:{display:false},
         tooltip:{callbacks:{label:function(ctx){var v=ctx.raw;return ctx.dataset.label+'：'+(v>=10000?(v/10000).toFixed(1)+'萬':Math.round(v).toLocaleString())+'元';}}}},
-      scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B'}},y:{grid:{color:'#1e2536'},ticks:{color:'#6B6B6B',callback:function(v){return v>=10000?(v/10000).toFixed(0)+'萬':v;}}}}}});
+      scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B'}},y:{grid:{color:'#ECE8DF'},ticks:{color:'#6B6B6B',callback:function(v){return v>=10000?(v/10000).toFixed(0)+'萬':v;}}}}}});
 
   // 圖B：渠道占比 doughnut（來客；缺渠道明細時退回金額）
   var pieAvail=chAvail(oL);
   var pieVals=pieAvail?[oL.cust-oL.ubO-oL.fpO-oL.odO,oL.ubO,oL.fpO,oL.odO]:[oL.onsite,oL.ub,oL.fp,oL.odo];
   var pt=document.getElementById('weekly-pie-title'); if(pt) pt.textContent=pieAvail?'渠道來客占比（上週）':'渠道金額占比（上週·尚無渠道單數）';
   mkChart('weekly-ch-pie',{type:'doughnut',
-    data:{labels:['現場','UberEats','Foodpanda','ODO'],datasets:[{data:pieVals,backgroundColor:['#2D5016','#DC3545','#fb923c','#22d3ee'],borderColor:'#161b27',borderWidth:2}]},
+    data:{labels:['現場','UberEats','Foodpanda','ODO'],datasets:[{data:pieVals,backgroundColor:['#2D5016','#DC3545','#fb923c','#22d3ee'],borderColor:'#FFFFFF',borderWidth:2}]},
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{position:'right',labels:{boxWidth:11,color:'#6B6B6B'}},
         datalabels:{display:true,color:'#fff',font:{size:11,weight:'bold'},formatter:function(v,ctx){var t=ctx.dataset.data.reduce(function(a,b){return a+b;},0)||1;var p=v/t*100;return p>6?p.toFixed(0)+'%':'';}},
@@ -1850,7 +2034,7 @@ function renderMonthly(){
           formatter:function(v,ctx){return wfSegs[ctx.dataIndex].label;}},
         tooltip:{callbacks:{label:function(ctx){return wfSegs[ctx.dataIndex].label+'元';}}}},
       scales:{x:{grid:{display:false},ticks:{font:{size:11}}},
-        y:{min:yMin,max:yMax,grid:{color:'#1e2536'},
+        y:{min:yMin,max:yMax,grid:{color:'#ECE8DF'},
           ticks:{callback:function(v){return v>=10000?(v/10000).toFixed(0)+'萬':Math.round(v);}}}}}});
 
   // ── 圖B：各分區營業額 ──
@@ -1862,7 +2046,7 @@ function renderMonthly(){
     options:{responsive:true,maintainAspectRatio:false,
       plugins:{legend:{labels:{boxWidth:11,color:'#6B6B6B'}},datalabels:{display:false},
         tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+'：'+fmtM(ctx.raw)+'元';}}}},
-      scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B'}},y:{grid:{color:'#1e2536'},ticks:{color:'#6B6B6B',callback:function(v){return v>=10000?(v/10000).toFixed(0)+'萬':v;}}}}}});
+      scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B'}},y:{grid:{color:'#ECE8DF'},ticks:{color:'#6B6B6B',callback:function(v){return v>=10000?(v/10000).toFixed(0)+'萬':v;}}}}}});
 
   // ── ① 整體指標表（整體＋店日均雙列，沿用週報格式）──
   var METRICS=[
@@ -2097,7 +2281,7 @@ function renderChannelMonthly(){
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
       plugins:{legend:{labels:{boxWidth:11,color:'#6B6B6B'}},datalabels:{display:false},
         tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+'：'+fmtV(ctx.raw)+unit;}}}},
-      scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B'}},y:{grid:{color:'#1e2536'},ticks:{color:'#6B6B6B',callback:function(v){return (metric==='amount'&&v>=10000)?(v/10000).toFixed(0)+'萬':v;}}}}}});
+      scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B'}},y:{grid:{color:'#ECE8DF'},ticks:{color:'#6B6B6B',callback:function(v){return (metric==='amount'&&v>=10000)?(v/10000).toFixed(0)+'萬':v;}}}}}});
 
   // UB 摘要（首月 → 最後一個完整月）
   var fulls=months.filter(function(m){return m.full;});
@@ -2529,7 +2713,7 @@ function renderWoWCompare(){
         borderWidth:2, pointRadius:4, pointBackgroundColor:'#9aa4b2', tension:0.3, spanGaps:true, fill:false, order:2 }
     ]},
     options:{ ...BO,
-      scales:{ x:{grid:{display:false}}, y:{grid:{color:'#1e2536'}, ticks:{callback:v=>fmtV(v)}} },
+      scales:{ x:{grid:{display:false}}, y:{grid:{color:'#ECE8DF'}, ticks:{callback:v=>fmtV(v)}} },
       plugins:{ legend:{labels:{boxWidth:11}}, datalabels:{display:false},
         tooltip:{ mode:'index', intersect:false, callbacks:{
           label: ctx => ctx.dataset.label+'：'+(ctx.raw==null?'—':fmtV(ctx.raw)+unit),
@@ -2613,7 +2797,7 @@ function openStoreDetail(store){
     options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
       plugins:{legend:{labels:{boxWidth:11}},datalabels:{display:false},
         tooltip:{callbacks:{ afterLabel:function(ctx){ var w=wxDate[dates[ctx.dataIndex]]; return w?('天氣：'+w):''; } }}},
-      scales:{x:{grid:{display:false}},y:{grid:{color:'#1e2536'},ticks:{callback:function(v){return state.dim==='revenue'&&v>=10000?(v/10000).toFixed(0)+'萬':v;}}}}}});
+      scales:{x:{grid:{display:false}},y:{grid:{color:'#ECE8DF'},ticks:{callback:function(v){return state.dim==='revenue'&&v>=10000?(v/10000).toFixed(0)+'萬':v;}}}}}});
 }
 
 /* ══ RANK CARD WALL ══ */
@@ -2916,7 +3100,7 @@ function renderWeeklyCompare(){
             data: baselineAligned,
             borderColor: C.b, borderWidth:2, borderDash:[5,4],
             pointRadius:5, pointBackgroundColor:C.b,
-            pointBorderColor:'#161b27', pointBorderWidth:2,
+            pointBorderColor:'#FFFFFF', pointBorderWidth:2,
             pointHoverRadius:7,
             fill:false, tension:0.3, order:1,
           }
@@ -2926,7 +3110,7 @@ function renderWeeklyCompare(){
         ...BO,
         scales:{
           x:{ grid:{ display:false } },
-          y:{ grid:{ color:'#1e2536' }, ticks:{ callback:v=>fmtV(v) } }
+          y:{ grid:{ color:'#ECE8DF' }, ticks:{ callback:v=>fmtV(v) } }
         },
         plugins:{
           legend:{ labels:{ boxWidth:11 } },
@@ -3027,7 +3211,7 @@ function renderWeeklyCompare(){
             data:avgLine,
             borderColor:C.b, borderDash:[5,4], borderWidth:2,
             pointRadius:5, pointBackgroundColor:C.b,
-            pointBorderColor:'#161b27', pointBorderWidth:2,
+            pointBorderColor:'#FFFFFF', pointBorderWidth:2,
             pointHoverRadius:7,
             fill:false, tension:0.2, order:1 }
         ]
@@ -3194,7 +3378,7 @@ function renderTrend(){
       },
       scales:{
         x:{grid:{display:false},ticks:{maxTicksLimit:20,font:{size:10}}},
-        y:{grid:{color:'#1e2536'},ticks:{callback:v=>v>=10000?(v/10000).toFixed(0)+'萬':v}}
+        y:{grid:{color:'#ECE8DF'},ticks:{callback:v=>v>=10000?(v/10000).toFixed(0)+'萬':v}}
       }
     }
   });
@@ -3322,7 +3506,7 @@ function renderTrend(){
           data: prevDowAvg,
           borderColor:C.b, borderWidth:2, borderDash:[5,4],
           pointRadius:5, pointBackgroundColor:C.b,
-          pointBorderColor:'#161b27', pointBorderWidth:2,
+          pointBorderColor:'#FFFFFF', pointBorderWidth:2,
           pointHoverRadius:7, fill:false, tension:0.3, order:1,
           datalabels:{ display:false }
         }
@@ -3333,7 +3517,7 @@ function renderTrend(){
       layout:{ padding:{ top:24 } },
       scales:{
         x:{ grid:{ display:false } },
-        y:{ grid:{ color:'#1e2536' }, ticks:{ callback:v=>fmtW(v) } }
+        y:{ grid:{ color:'#ECE8DF' }, ticks:{ callback:v=>fmtW(v) } }
       },
       plugins:{
         legend:{ labels:{ boxWidth:11 } },
@@ -3419,14 +3603,14 @@ function renderTrend(){
       },
       scales:{
         x:{ grid:{ display:false }, ticks:{ font:{ size:11 } } },
-        y:{ grid:{ color:'#1e2536' }, ticks:{ callback:v=>fmtWV(v) } }
+        y:{ grid:{ color:'#ECE8DF' }, ticks:{ callback:v=>fmtWV(v) } }
       }
     }
   });
 
   try{renderStoreCompare();}catch(e){}
 }
-function renderStoreCompare(){  if(typeof window._cmpMetric==='undefined') window._cmpMetric='revenue';  if(typeof window._cmpStores==='undefined'){window._cmpStores=new Set();}  if(typeof window._cmpOpenZones==='undefined'){window._cmpOpenZones=new Set();}  var METRICS=[['revenue','營業額'],['cups','杯數'],['customers','來客'],['ub','UB'],['fp','FP']];  var _ad=new Set(getActiveDates());  var rows=DATA.filter(function(r){return state.zones.has(r.zone)&&state.stores.has(r.store)&&_ad.has(r.date);});  var zoneStores={};var zoneOrder=[];  rows.forEach(function(r){if(!zoneStores[r.zone]){zoneStores[r.zone]=[];zoneOrder.push(r.zone);}if(zoneStores[r.zone].indexOf(r.store)<0)zoneStores[r.zone].push(r.store);});  zoneOrder.forEach(function(z){zoneStores[z].sort();});  var allStores=[];zoneOrder.forEach(function(z){zoneStores[z].forEach(function(s){allStores.push(s);});});  if(window._cmpStores.size===0){allStores.slice(0,3).forEach(function(s){window._cmpStores.add(s);});}  var mb=document.getElementById('cmpMetricBtns');  if(mb){mb.innerHTML=METRICS.map(function(m){var on=window._cmpMetric===m[0];return '<button onclick="setCmpMetric(\''+m[0]+'\')" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border);cursor:pointer;font-size:12px;font-family:var(--font);background:'+(on?'var(--accent)':'transparent')+';color:'+(on?'#fff':'var(--text2)')+';font-weight:'+(on?'600':'400')+'">'+m[1]+'</button>';}).join('');}  var sb=document.getElementById('cmpStoreBox');  if(sb){var html='';zoneOrder.forEach(function(z){    var open=window._cmpOpenZones.has(z);    var sel=zoneStores[z].filter(function(s){return window._cmpStores.has(s);}).length;    html+='<div style="border:1px solid var(--border);border-radius:8px;margin-bottom:6px;overflow:hidden">';    html+='<div onclick="toggleCmpZone(\''+z+'\')" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;cursor:pointer;background:var(--bg3);user-select:none">';    html+='<span style="font-size:12px;font-weight:600;color:var(--text)">'+(open?'▾':'▸')+' '+z+'</span>';    html+='<span style="font-size:11px;color:'+(sel>0?'var(--accent)':'var(--text3)')+'">'+(sel>0?sel+' / ':'')+zoneStores[z].length+' 店</span>';    html+='</div>';    if(open){html+='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px">';      zoneStores[z].forEach(function(s){var on=window._cmpStores.has(s);html+='<button onclick="toggleCmpStore(\''+s.replace(/'/g,"\\'")+'\')" style="padding:4px 10px;border-radius:14px;border:1px solid '+(on?'var(--accent)':'var(--border)')+';cursor:pointer;font-size:11px;font-family:var(--font);background:'+(on?'rgba(45,80,22,.15)':'transparent')+';color:'+(on?'var(--accent)':'var(--text3)')+'">'+s+'</button>';});      html+='</div>';}    html+='</div>';  });sb.innerHTML=html;}  var dates=[...getActiveDates()].sort();  var PAL=['#2D5016','#28A745','#D39E00','#DC3545','#a78bfa','#22d3ee','#fb923c','#f472b6','#34d399','#e879f9'];  var selArr=[...window._cmpStores];  var ds=selArr.map(function(s,i){var byd={};rows.forEach(function(r){if(r.store===s)byd[r.date]=(byd[r.date]||0)+r[window._cmpMetric];});var c=PAL[i%PAL.length];return {label:s,data:dates.map(function(d){return byd[d]||0;}),borderColor:c,backgroundColor:c,borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0.3,fill:false};});  mkChart('storeCompareChart',{type:'line',data:{labels:dates,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{boxWidth:11,color:'#6B6B6B'}},datalabels:{display:false}},scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B',maxRotation:0,autoSkip:true,maxTicksLimit:10}},y:{grid:{color:'#1e2536'},ticks:{color:'#6B6B6B'}}}}});}
+function renderStoreCompare(){  if(typeof window._cmpMetric==='undefined') window._cmpMetric='revenue';  if(typeof window._cmpStores==='undefined'){window._cmpStores=new Set();}  if(typeof window._cmpOpenZones==='undefined'){window._cmpOpenZones=new Set();}  var METRICS=[['revenue','營業額'],['cups','杯數'],['customers','來客'],['ub','UB'],['fp','FP']];  var _ad=new Set(getActiveDates());  var rows=DATA.filter(function(r){return state.zones.has(r.zone)&&state.stores.has(r.store)&&_ad.has(r.date);});  var zoneStores={};var zoneOrder=[];  rows.forEach(function(r){if(!zoneStores[r.zone]){zoneStores[r.zone]=[];zoneOrder.push(r.zone);}if(zoneStores[r.zone].indexOf(r.store)<0)zoneStores[r.zone].push(r.store);});  zoneOrder.forEach(function(z){zoneStores[z].sort();});  var allStores=[];zoneOrder.forEach(function(z){zoneStores[z].forEach(function(s){allStores.push(s);});});  if(window._cmpStores.size===0){allStores.slice(0,3).forEach(function(s){window._cmpStores.add(s);});}  var mb=document.getElementById('cmpMetricBtns');  if(mb){mb.innerHTML=METRICS.map(function(m){var on=window._cmpMetric===m[0];return '<button onclick="setCmpMetric(\''+m[0]+'\')" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border);cursor:pointer;font-size:12px;font-family:var(--font);background:'+(on?'var(--accent)':'transparent')+';color:'+(on?'#fff':'var(--text2)')+';font-weight:'+(on?'600':'400')+'">'+m[1]+'</button>';}).join('');}  var sb=document.getElementById('cmpStoreBox');  if(sb){var html='';zoneOrder.forEach(function(z){    var open=window._cmpOpenZones.has(z);    var sel=zoneStores[z].filter(function(s){return window._cmpStores.has(s);}).length;    html+='<div style="border:1px solid var(--border);border-radius:8px;margin-bottom:6px;overflow:hidden">';    html+='<div onclick="toggleCmpZone(\''+z+'\')" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;cursor:pointer;background:var(--bg3);user-select:none">';    html+='<span style="font-size:12px;font-weight:600;color:var(--text)">'+(open?'▾':'▸')+' '+z+'</span>';    html+='<span style="font-size:11px;color:'+(sel>0?'var(--accent)':'var(--text3)')+'">'+(sel>0?sel+' / ':'')+zoneStores[z].length+' 店</span>';    html+='</div>';    if(open){html+='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px">';      zoneStores[z].forEach(function(s){var on=window._cmpStores.has(s);html+='<button onclick="toggleCmpStore(\''+s.replace(/'/g,"\\'")+'\')" style="padding:4px 10px;border-radius:14px;border:1px solid '+(on?'var(--accent)':'var(--border)')+';cursor:pointer;font-size:11px;font-family:var(--font);background:'+(on?'rgba(45,80,22,.15)':'transparent')+';color:'+(on?'var(--accent)':'var(--text3)')+'">'+s+'</button>';});      html+='</div>';}    html+='</div>';  });sb.innerHTML=html;}  var dates=[...getActiveDates()].sort();  var PAL=['#2D5016','#28A745','#D39E00','#DC3545','#a78bfa','#22d3ee','#fb923c','#f472b6','#34d399','#e879f9'];  var selArr=[...window._cmpStores];  var ds=selArr.map(function(s,i){var byd={};rows.forEach(function(r){if(r.store===s)byd[r.date]=(byd[r.date]||0)+r[window._cmpMetric];});var c=PAL[i%PAL.length];return {label:s,data:dates.map(function(d){return byd[d]||0;}),borderColor:c,backgroundColor:c,borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0.3,fill:false};});  mkChart('storeCompareChart',{type:'line',data:{labels:dates,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{boxWidth:11,color:'#6B6B6B'}},datalabels:{display:false}},scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B',maxRotation:0,autoSkip:true,maxTicksLimit:10}},y:{grid:{color:'#ECE8DF'},ticks:{color:'#6B6B6B'}}}}});}
 function setCmpMetric(m){window._cmpMetric=m;renderStoreCompare();}
 function toggleCmpStore(s){if(window._cmpStores.has(s))window._cmpStores.delete(s);else window._cmpStores.add(s);renderStoreCompare();}
 function toggleCmpZone(z){if(typeof window._cmpOpenZones==='undefined')window._cmpOpenZones=new Set();if(window._cmpOpenZones.has(z))window._cmpOpenZones.delete(z);else window._cmpOpenZones.add(z);renderStoreCompare();}
@@ -4402,24 +4586,7 @@ function renderAll(){
 
 /* ══ MOBILE TAB ══ */
 function mobileTab(page, el){
-  state.page = page;
-  var pages = document.querySelectorAll('.tab-page');
-  for(var i=0;i<pages.length;i++) pages[i].classList.remove('active');
-  var target = document.getElementById('page-'+page);
-  if(target) target.classList.add('active');
-  var titleEl = document.getElementById('page-title');
-  if(titleEl) titleEl.textContent = PAGE_TITLES[page];
-  // 桌機 nav 同步
-  var navs = document.querySelectorAll('.nav-item');
-  for(var j=0;j<navs.length;j++) navs[j].classList.remove('active');
-  var navEl = document.getElementById('nav-'+page);
-  if(navEl) navEl.classList.add('active');
-  // 底部 tab 狀態（用 id 找，不依賴 this，避免點到 span）
-  var tabs = document.querySelectorAll('.mobile-tab-item');
-  for(var k=0;k<tabs.length;k++) tabs[k].classList.remove('active');
-  var mtab = document.getElementById('mtab-'+page);
-  if(mtab) mtab.classList.add('active');
-  renderAll();
+  switchPage(page, document.getElementById('nav-'+page));
 }
 
 // 桌機 nav 點擊時同步底部 tab（透過 switchPage 內部處理）
@@ -4786,7 +4953,9 @@ window.GAS_URL = 'https://script.google.com/macros/s/AKfycbz0nZpHKf6RFcCiZJAV5ZK
     state.stores = new Set(STORE_LIST.map(function(s){return s.id;}));
     var rng = computeShortcut('cur-month');
     state.dateStart = rng.start; state.dateEnd = rng.end; state.activeShortcut = 'cur-month';
+    buildDropdowns();   // 篩選狀態重設後重建選單（否則登入後門市選單是空的）
     updateDRDisplay(); updateLabels(); renderAll();
+    if(window.ugV3) ugV3.onData();
   }
   function enter(){
     el('ugAuth').style.display = 'none';
@@ -4799,6 +4968,7 @@ window.GAS_URL = 'https://script.google.com/macros/s/AKfycbz0nZpHKf6RFcCiZJAV5ZK
     }
     var ts = el('token-status');
     if(ts && ts.parentElement && ts.parentElement.parentElement) ts.parentElement.parentElement.style.display='none';
+    if(window.ugV3) ugV3.onEnter();
   }
   function loadData(){
     el('ugAuthCard').innerHTML = '<h1>UG 營運系統</h1><div class="skeleton">資料載入中…</div>';
@@ -4894,5 +5064,208 @@ window.GAS_URL = 'https://script.google.com/macros/s/AKfycbz0nZpHKf6RFcCiZJAV5ZK
 })();
 
 </script>
+<script>
+/* ══ UG v3：介面與使用體驗層（導覽記憶、門市搜尋、頁內跳轉、資料新鮮度、鍵盤操作）══ */
+function v3DateErr(msg){
+  var n=document.getElementById('dr-range-note'); if(!n) return;
+  n.textContent=msg; n.classList.add('err');
+  clearTimeout(v3DateErr._t); v3DateErr._t=setTimeout(function(){ n.classList.remove('err'); },4000);
+}
+(function(){
+  'use strict';
+  var LS='ugV3', VALID=['today','weekly','monthly','trend','compare','target'], entered=false;
+  var V=window.ugV3={};
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c];}); }
+  function load(){ try{ return JSON.parse(localStorage.getItem(LS)||'{}')||{}; }catch(e){ return {}; } }
+  function save(k,v){ try{ var o=load(); o[k]=v; localStorage.setItem(LS,JSON.stringify(o)); }catch(e){} }
+  function isMobile(){ return window.matchMedia('(max-width:768px)').matches; }
+
+  /* ── 頁面記憶 + 網址 #頁面 ── */
+  V.onPage=function(p){
+    if(VALID.indexOf(p)>=0){
+      save('page',p);
+      if(entered && location.hash!=='#'+p){ try{ history.replaceState(null,'','#'+p); }catch(e){} }
+    }
+    buildJump(); setTimeout(buildJump,700); onScroll();
+  };
+  V.onEnter=function(){
+    entered=true;
+    var s=load(), h=location.hash.replace('#','');
+    var d=s.dim && document.querySelector('.dim-btn[data-dim="'+s.dim+'"]');
+    if(d && state.dim!==s.dim) setDim(s.dim,d);
+    var p=VALID.indexOf(h)>=0 ? h : (VALID.indexOf(s.page)>=0 ? s.page : null);
+    if(p && p!==state.page) switchPage(p,$('nav-'+p)); else V.onPage(state.page);
+    var who=sessionStorage.getItem('ugWho')||''; if($('v3-um-who')) $('v3-um-who').textContent=who;
+  };
+  window.addEventListener('hashchange',function(){
+    var h=location.hash.replace('#','');
+    if(entered && VALID.indexOf(h)>=0 && h!==state.page) switchPage(h,$('nav-'+h));
+  });
+  var _setDim=window.setDim;
+  window.setDim=function(dim,btn){ save('dim',dim); return _setDim(dim,btn); };
+
+  /* ── 資料新鮮度 ── */
+  V.onData=function(){
+    var mx=0;
+    DATA.forEach(function(r){
+      var m=String(r.date).split('/'); if(m.length<2) return;
+      var t=new Date(r.year||TODAY.getFullYear(),parseInt(m[0],10)-1,parseInt(m[1],10)).getTime();
+      if(t>mx) mx=t;
+    });
+    var nav=$('v3-fresh-nav'), bar=$('v3-stale'), um=$('v3-um-fresh');
+    if(!mx){ if(bar) bar.hidden=true; return; }
+    var d=new Date(mx), now=new Date();
+    var lag=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime()-mx)/86400000);
+    var lab=(d.getMonth()+1)+'/'+('0'+d.getDate()).slice(-2)+'（'+'日一二三四五六'.charAt(d.getDay())+'）';
+    var stale=lag>3;
+    if(nav){ nav.innerHTML='<span class="pulse"></span>資料更新至 '+lab; nav.classList.toggle('is-stale',stale); nav.title=lag>0?('距今 '+lag+' 天'):'今日資料'; }
+    if(um) um.textContent='資料更新至 '+lab;
+    if(bar){
+      bar.hidden=!stale;
+      if(stale) bar.innerHTML='<div class="v3-stale"><span>⚠️ 資料僅更新至 <b>'+lab+'</b>，已落後 <b>'+lag+'</b> 天，以下數字不含之後的營業日。</span><a onclick="checkPassword()">前往更新資料 →</a></div>';
+    }
+    updFilterUI();
+  };
+
+  /* ── 篩選：狀態提示 + 一鍵重設 ── */
+  function updFilterUI(){
+    try{
+      var zf=state.zones.size!==ZONES.length;
+      var total=STORE_LIST.filter(function(s){return state.zones.has(s.zone);}).length;
+      var sf=state.stores.size!==total;
+      $('zone-btn').classList.toggle('is-filtered',zf);
+      $('store-btn').classList.toggle('is-filtered',sf);
+      $('v3-reset').hidden=!(zf||sf);
+    }catch(e){}
+  }
+  var _upd=window.updateLabels;
+  window.updateLabels=function(){ _upd(); updFilterUI(); };
+  V.resetFilters=function(){
+    state.zones=new Set(ZONES);
+    state.stores=new Set(STORE_LIST.map(function(s){return s.id;}));
+    buildDropdowns(); updateLabels(); renderAll();
+  };
+
+  /* ── 門市選單：搜尋 + 依分區分組（點分區名可整區全選／清除）── */
+  var _bsd=window.buildStoreDD;
+  window.buildStoreDD=function(){ _bsd(); try{ enhanceStoreDD(); }catch(e){} };
+  function enhanceStoreDD(){
+    var dd=$('store-dd'); if(!dd) return;
+    var items=[].slice.call(dd.querySelectorAll('.dropdown-item:not(.select-all)'));
+    if(!items.length) return;
+    var zoneOf={}; STORE_LIST.forEach(function(s){ zoneOf[s.id]=s.zone; });
+    var groups={};
+    items.forEach(function(it){ var z=zoneOf[it.dataset.storeId]||'未分區'; (groups[z]=groups[z]||[]).push(it); });
+    var zs=Object.keys(groups).sort(function(a,b){ return ZONES.indexOf(a)-ZONES.indexOf(b); });
+    var sr=document.createElement('div'); sr.className='v3-dd-search';
+    sr.innerHTML='<input type="search" id="v3-store-q" placeholder="搜尋門市名稱…" aria-label="搜尋門市" autocomplete="off">';
+    dd.insertBefore(sr,dd.firstChild);
+    var heads=[];
+    zs.forEach(function(z){
+      var h=document.createElement('div'); h.className='v3-dd-group';
+      h.innerHTML='<span>'+esc(z)+' · '+groups[z].length+' 店</span><span class="act">整區全選／清除</span>';
+      h.addEventListener('click',function(e){
+        e.stopPropagation();
+        var vis=groups[z].filter(function(it){return it.style.display!=='none';});
+        var all=vis.every(function(it){return it.querySelector('input').checked;});
+        vis.forEach(function(it){ it.querySelector('input').checked=!all; });
+        onStoreChange();
+      });
+      dd.appendChild(h); heads.push({el:h,items:groups[z]});
+      groups[z].forEach(function(it){ dd.appendChild(it); });
+    });
+    var empty=document.createElement('div'); empty.className='v3-dd-empty'; empty.hidden=true; empty.textContent='找不到符合的門市';
+    dd.appendChild(empty);
+    sr.querySelector('input').addEventListener('input',function(){
+      var q=this.value.trim().toLowerCase(), any=false;
+      heads.forEach(function(g){
+        var n=0;
+        g.items.forEach(function(it){
+          var ok=!q||it.textContent.toLowerCase().indexOf(q)>=0;
+          it.style.display=ok?'':'none'; if(ok) n++;
+        });
+        g.el.style.display=n?'':'none'; if(n) any=true;
+      });
+      empty.hidden=any;
+    });
+  }
+  $('store-btn').addEventListener('click',function(){
+    if(isMobile()) return;
+    setTimeout(function(){ var q=$('v3-store-q'); if(q && $('store-dd').classList.contains('open')) q.focus(); },30);
+  });
+
+  /* ── 頁內快速跳轉（區塊多的頁面才出現）── */
+  var jumpSig='', jumpSecs=[];
+  function secTitle(el){
+    var t=el.querySelector('.chart-title')||el.querySelector('summary')||el.querySelector('.v2-prog-head');
+    if(!t) return '';
+    var s=(t.textContent||'').replace(/[▾▼▲▸]/g,'').trim();
+    s=s.replace(/^[^一-鿿A-Za-z0-9]+/,'');
+    s=s.split(/[（(·｜|]/)[0].trim();
+    return s.length>12 ? s.slice(0,12)+'…' : s;
+  }
+  function buildJump(){
+    var bar=$('v3-jump'); if(!bar) return;
+    var pg=document.querySelector('.tab-page.active'), secs=[];
+    if(pg && pg.id!=='page-upload'){
+      [].forEach.call(pg.querySelectorAll('.chart-panel, details.v2-fold'),function(el){
+        if(!el.offsetParent) return;
+        var t=secTitle(el); if(t) secs.push({el:el,t:t});
+      });
+    }
+    var sig=(pg?pg.id:'')+'|'+secs.map(function(s){return s.t;}).join('|');
+    jumpSecs=secs;
+    if(sig===jumpSig) return; jumpSig=sig;
+    if(secs.length<4){ bar.hidden=true; bar.innerHTML=''; return; }
+    bar.hidden=false; bar.innerHTML='';
+    secs.forEach(function(s,i){
+      var b=document.createElement('button'); b.type='button'; b.className='v3-jchip'; b.textContent=s.t;
+      b.addEventListener('click',function(){
+        var el=jumpSecs[i]&&jumpSecs[i].el; if(!el) return;
+        if(el.tagName==='DETAILS') el.open=true;
+        el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+      bar.appendChild(b);
+    });
+    onScroll();
+  }
+  var ticking=false;
+  function onScroll(){
+    var sc=$('v3-content'); if(!sc) return;
+    $('v3-top').classList.toggle('show',sc.scrollTop>600);
+    var bar=$('v3-jump'); if(!bar||bar.hidden||!jumpSecs.length) return;
+    var top=sc.getBoundingClientRect().top+70, cur=0;
+    jumpSecs.forEach(function(s,i){ if(s.el.getBoundingClientRect().top<=top) cur=i; });
+    [].forEach.call(bar.children,function(b,i){
+      var on=i===cur; if(b.classList.contains('on')!==on) b.classList.toggle('on',on);
+    });
+  }
+  $('v3-content').addEventListener('scroll',function(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){ ticking=false; onScroll(); });
+  },{passive:true});
+  var _ra=window.renderAll;
+  window.renderAll=function(){ var r=_ra.apply(this,arguments); setTimeout(buildJump,60); return r; };
+
+  /* ── 手機帳號選單 ── */
+  V.toggleUserMenu=function(){ closeAll(); $('v3-user-menu').classList.toggle('open'); };
+  V.closeUserMenu=function(){ $('v3-user-menu').classList.remove('open'); };
+
+  /* ── 鍵盤操作：Tab 可聚焦、Enter 觸發、Esc 關閉 ── */
+  [].forEach.call(document.querySelectorAll('.nav-item,.multi-select-btn,.date-range-btn,.dr-shortcut,.mobile-tab-item'),function(el){
+    el.setAttribute('role','button'); el.setAttribute('tabindex','0');
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); } });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape') return;
+    closeAll(); V.closeUserMenu();
+    if(typeof closeStoreDetail==='function') closeStoreDetail();
+    if(typeof closePwOverlay==='function') closePwOverlay();
+    var ap=$('ugAcctPanel'); if(ap) ap.style.display='none';
+  });
+})();
+</script>
+
 </body>
 </html>
