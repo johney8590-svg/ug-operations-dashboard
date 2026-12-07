@@ -1248,7 +1248,7 @@ function transformRows(rows, mapping){
     const dateKey=`${String(mon).padStart(2,'0')}/${String(day).padStart(2,'0')}`;
     const dowRaw=get('dow');const dow=DOW_MAP[dowRaw]??parseInt(dowRaw)??0;
     const wRaw=get('weather');const weather=wRaw.includes('雨')?'雨':wRaw.includes('陰')?'陰':'晴';
-    const r={zone:get('zone')||'未分區',store:get('store'),date:dateKey,year:TODAY.getFullYear(),month:mon,dow,weather,
+    const r={zone:get('zone')||'未分區',store:get('store'),date:dateKey,year:ugInferYear(mon,day),month:mon,dow,weather,
       revenue:getNum('revenue'),cups:getNum('cups'),customers:getNum('customers'),discount:Math.abs(getNum('discount')),
       ub:getNum('ub'),fp:getNum('fp'),odo:getNum('odo'),
       ub_ord:getNum('ub_ord'),ub_cup:getNum('ub_cup'),fp_ord:getNum('fp_ord'),fp_cup:getNum('fp_cup'),odo_ord:getNum('odo_ord'),odo_cup:getNum('odo_cup')};
@@ -1371,9 +1371,10 @@ async function pushToGitHub(newRows){
     document.getElementById('push-title').textContent='成功！新增 '+addedSum+' 筆，更新 '+updatedSum+' 筆';
     document.getElementById('push-done-btn').style.display='';
     var mergedMap = new Map();
-    DATA.forEach(function(x){ mergedMap.set(x.store+'|'+x.date, x); });
-    newRows.forEach(function(x){ mergedMap.set(x.store+'|'+x.date, x); });
-    DATA = Array.from(mergedMap.values()).sort(function(a,b){ return String(a.date).localeCompare(String(b.date)); });
+    var mk=function(x){ return x.store+'|'+(x.year||TODAY.getFullYear())+'|'+(x.md||x.date); };
+    DATA.forEach(function(x){ mergedMap.set(mk(x), x); });
+    newRows.forEach(function(x){ mergedMap.set(mk(x), x); });
+    DATA = ugKeyDates(Array.from(mergedMap.values())).sort(function(a,b){ return ugRowTime(a)-ugRowTime(b); });
     rebuildMeta(); buildDropdowns(); renderAll();
   }catch(e){
     pushLog('❌ 錯誤：'+e.message);
@@ -1447,13 +1448,51 @@ function resetUpload(){document.getElementById('upload-step-2').style.display='n
 
 /* ══ DATA META ══ */
 let DATA=[...REAL_DATA];
-let ALL_DATES,LATEST_DATE,ZONES,STORE_LIST,DATE_YEAR_MAP={};
+let ALL_DATES,LATEST_DATE,ZONES,STORE_LIST,DATE_YEAR_MAP={},DATE_KEY_BY_TIME=new Map();
+/* ══ 跨年安全的日期鍵 ══
+   r.md   = 原始「MM/DD」（與後端一致，不變）
+   r.date = 前端唯一鍵：最新 11 個月維持「MM/DD」，更早的資料加上年份「MM/DD/YY」，
+            避免跨年後同月同日的資料互相覆蓋。兩種格式 split('/') 的前兩段都是 月、日。 */
+function ugRowTime(r){
+  const p=String(r.md||r.date).split('/');
+  return new Date(r.year||TODAY.getFullYear(),parseInt(p[0],10)-1,parseInt(p[1],10)).getTime();
+}
+function ugKeyDates(rows){
+  const horizon=TODAY.getTime()+35*86400000;   // 忽略日期明顯錯置在未來的資料，避免把「最新月」帶偏
+  let mx=0;
+  rows.forEach(r=>{
+    if(!r.md) r.md=String(r.date).split('/').slice(0,2).join('/');
+    if(!r.year) r.year=TODAY.getFullYear();
+    r._ym=r.year*12+(parseInt(r.md,10)-1);
+    if(r._ym>mx && ugRowTime(r)<=horizon) mx=r._ym;
+  });
+  rows.forEach(r=>{
+    const gap=mx-r._ym;
+    r.date=(gap>=0&&gap<=10)?r.md:r.md+'/'+String(r.year).slice(-2);
+    delete r._ym;
+  });
+  return rows;
+}
+// 由實際日期取得資料鍵（查無資料時回傳不會與現有鍵相撞的字串）
+function dateKeyOf(dt){
+  const t=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime();
+  const k=DATE_KEY_BY_TIME.get(t); if(k) return k;
+  const md=('0'+(dt.getMonth()+1)).slice(-2)+'/'+('0'+dt.getDate()).slice(-2);
+  return DATE_YEAR_MAP[md]===undefined ? md : md+'/'+String(dt.getFullYear()).slice(-2);
+}
+// 上傳檔只有「X月Y日」沒有年份：若套今年會落在一週後的未來，判定為去年（例：1/1 上傳 12/31 的報表）
+function ugInferYear(mon,day){
+  const y=TODAY.getFullYear();
+  return (new Date(y,mon-1,day).getTime()-TODAY.getTime()>7*86400000) ? y-1 : y;
+}
 function rebuildMeta(){
-  ALL_DATES=[...new Set(DATA.map(r=>r.date))].sort();
-  LATEST_DATE=ALL_DATES[ALL_DATES.length-1];
   // Build date→year map from actual data rows
   DATE_YEAR_MAP={};
   DATA.forEach(r=>{if(r.year)DATE_YEAR_MAP[r.date]=r.year;});
+  const tOf=d=>internalToDate(d,DATE_YEAR_MAP[d]).getTime();
+  ALL_DATES=[...new Set(DATA.map(r=>r.date))].sort((a,b)=>tOf(a)-tOf(b));   // 依實際日期排序（非字串）
+  LATEST_DATE=ALL_DATES[ALL_DATES.length-1];
+  DATE_KEY_BY_TIME=new Map(ALL_DATES.map(d=>[tOf(d),d]));
   ZONES=[...new Set(DATA.map(r=>r.zone).filter(Boolean))].sort();
   const storeMap=new Map();
   DATA.forEach(r=>{if(!storeMap.has(r.store))storeMap.set(r.store,{id:r.store,name:r.store,zone:r.zone});});
@@ -1482,7 +1521,7 @@ function computeShortcut(key){
   if(key==='last-month') return{start:new Date(yr,mo-1,1),end:new Date(yr,mo,0)};
   if(key==='last7'){const e=new Date(latestDataDate),s=new Date(latestDataDate);s.setDate(s.getDate()-6);return{start:s,end:e};}
   if(key==='last30'){const e=new Date(latestDataDate),s=new Date(latestDataDate);s.setDate(s.getDate()-29);return{start:s,end:e};}
-  if(key==='all') return{start:internalToDate(ALL_DATES[0]),end:internalToDate(ALL_DATES[ALL_DATES.length-1])};
+  if(key==='all') return{start:internalToDate(ALL_DATES[0],DATE_YEAR_MAP[ALL_DATES[0]]),end:latestDataDate};
 }
 function getActiveDates(){
   const s=state.dateStart,e=state.dateEnd;
@@ -1496,7 +1535,8 @@ function getActiveDates(){
 function getLatestDate(){const ds=getActiveDates();return ds[ds.length-1]||LATEST_DATE;}
 function updateDRDisplay(){
   const s=state.dateStart,e=state.dateEnd;
-  const fmt=d=>`${d.getMonth()+1}/${d.getDate()}`;
+  const xYear=s.getFullYear()!==e.getFullYear();   // 區間跨年時把年份寫出來
+  const fmt=d=>(xYear?d.getFullYear()+'/':'')+`${d.getMonth()+1}/${d.getDate()}`;
   let label='';
   if(state.activeShortcut==='cur-month') label=`${s.getFullYear()}/${String(s.getMonth()+1).padStart(2,'0')}（最新月）`;
   else if(state.activeShortcut==='last-month') label=`${s.getMonth()+1}月（上個月）`;
@@ -1873,7 +1913,7 @@ function renderImpact(){
   var pairs=eventDates.map(function(d){
     var yr=DATE_YEAR_MAP[d]||TODAY.getFullYear(); var dt=internalToDate(d,yr);
     var bd=new Date(dt.getTime()-7*86400000);
-    var bk=('0'+(bd.getMonth()+1)).slice(-2)+'/'+('0'+bd.getDate()).slice(-2);
+    var bk=dateKeyOf(bd);
     return {ev:d, evDt:dt, dow:DOWZH[dt.getDay()], base:bk, has:allSet.has(bk)};
   });
   var baseDates=pairs.filter(function(p){return p.has;}).map(function(p){return p.base;});
@@ -2171,7 +2211,7 @@ function renderWeekdayCompare(){
   if(!dEl.value){ var ld=sorted[sorted.length-1]; dEl.value=dateToInput(internalToDate(ld,yrOf(ld))); }
   var N=parseInt((nEl&&nEl.value)||'4',10);
   var selDate=inputToDate(dEl.value);
-  var mmdd=function(dt){return ('0'+(dt.getMonth()+1)).slice(-2)+'/'+('0'+dt.getDate()).slice(-2);};
+  var mmdd=function(dt){return dateKeyOf(dt);};
   var selMMDD=mmdd(selDate);
   var allSet=new Set(ALL_DATES);
   var DOWZH=['日','一','二','三','四','五','六'];
@@ -3610,7 +3650,7 @@ function renderTrend(){
 
   try{renderStoreCompare();}catch(e){}
 }
-function renderStoreCompare(){  if(typeof window._cmpMetric==='undefined') window._cmpMetric='revenue';  if(typeof window._cmpStores==='undefined'){window._cmpStores=new Set();}  if(typeof window._cmpOpenZones==='undefined'){window._cmpOpenZones=new Set();}  var METRICS=[['revenue','營業額'],['cups','杯數'],['customers','來客'],['ub','UB'],['fp','FP']];  var _ad=new Set(getActiveDates());  var rows=DATA.filter(function(r){return state.zones.has(r.zone)&&state.stores.has(r.store)&&_ad.has(r.date);});  var zoneStores={};var zoneOrder=[];  rows.forEach(function(r){if(!zoneStores[r.zone]){zoneStores[r.zone]=[];zoneOrder.push(r.zone);}if(zoneStores[r.zone].indexOf(r.store)<0)zoneStores[r.zone].push(r.store);});  zoneOrder.forEach(function(z){zoneStores[z].sort();});  var allStores=[];zoneOrder.forEach(function(z){zoneStores[z].forEach(function(s){allStores.push(s);});});  if(window._cmpStores.size===0){allStores.slice(0,3).forEach(function(s){window._cmpStores.add(s);});}  var mb=document.getElementById('cmpMetricBtns');  if(mb){mb.innerHTML=METRICS.map(function(m){var on=window._cmpMetric===m[0];return '<button onclick="setCmpMetric(\''+m[0]+'\')" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border);cursor:pointer;font-size:12px;font-family:var(--font);background:'+(on?'var(--accent)':'transparent')+';color:'+(on?'#fff':'var(--text2)')+';font-weight:'+(on?'600':'400')+'">'+m[1]+'</button>';}).join('');}  var sb=document.getElementById('cmpStoreBox');  if(sb){var html='';zoneOrder.forEach(function(z){    var open=window._cmpOpenZones.has(z);    var sel=zoneStores[z].filter(function(s){return window._cmpStores.has(s);}).length;    html+='<div style="border:1px solid var(--border);border-radius:8px;margin-bottom:6px;overflow:hidden">';    html+='<div onclick="toggleCmpZone(\''+z+'\')" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;cursor:pointer;background:var(--bg3);user-select:none">';    html+='<span style="font-size:12px;font-weight:600;color:var(--text)">'+(open?'▾':'▸')+' '+z+'</span>';    html+='<span style="font-size:11px;color:'+(sel>0?'var(--accent)':'var(--text3)')+'">'+(sel>0?sel+' / ':'')+zoneStores[z].length+' 店</span>';    html+='</div>';    if(open){html+='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px">';      zoneStores[z].forEach(function(s){var on=window._cmpStores.has(s);html+='<button onclick="toggleCmpStore(\''+s.replace(/'/g,"\\'")+'\')" style="padding:4px 10px;border-radius:14px;border:1px solid '+(on?'var(--accent)':'var(--border)')+';cursor:pointer;font-size:11px;font-family:var(--font);background:'+(on?'rgba(45,80,22,.15)':'transparent')+';color:'+(on?'var(--accent)':'var(--text3)')+'">'+s+'</button>';});      html+='</div>';}    html+='</div>';  });sb.innerHTML=html;}  var dates=[...getActiveDates()].sort();  var PAL=['#2D5016','#28A745','#D39E00','#DC3545','#a78bfa','#22d3ee','#fb923c','#f472b6','#34d399','#e879f9'];  var selArr=[...window._cmpStores];  var ds=selArr.map(function(s,i){var byd={};rows.forEach(function(r){if(r.store===s)byd[r.date]=(byd[r.date]||0)+r[window._cmpMetric];});var c=PAL[i%PAL.length];return {label:s,data:dates.map(function(d){return byd[d]||0;}),borderColor:c,backgroundColor:c,borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0.3,fill:false};});  mkChart('storeCompareChart',{type:'line',data:{labels:dates,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{boxWidth:11,color:'#6B6B6B'}},datalabels:{display:false}},scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B',maxRotation:0,autoSkip:true,maxTicksLimit:10}},y:{grid:{color:'#ECE8DF'},ticks:{color:'#6B6B6B'}}}}});}
+function renderStoreCompare(){  if(typeof window._cmpMetric==='undefined') window._cmpMetric='revenue';  if(typeof window._cmpStores==='undefined'){window._cmpStores=new Set();}  if(typeof window._cmpOpenZones==='undefined'){window._cmpOpenZones=new Set();}  var METRICS=[['revenue','營業額'],['cups','杯數'],['customers','來客'],['ub','UB'],['fp','FP']];  var _ad=new Set(getActiveDates());  var rows=DATA.filter(function(r){return state.zones.has(r.zone)&&state.stores.has(r.store)&&_ad.has(r.date);});  var zoneStores={};var zoneOrder=[];  rows.forEach(function(r){if(!zoneStores[r.zone]){zoneStores[r.zone]=[];zoneOrder.push(r.zone);}if(zoneStores[r.zone].indexOf(r.store)<0)zoneStores[r.zone].push(r.store);});  zoneOrder.forEach(function(z){zoneStores[z].sort();});  var allStores=[];zoneOrder.forEach(function(z){zoneStores[z].forEach(function(s){allStores.push(s);});});  if(window._cmpStores.size===0){allStores.slice(0,3).forEach(function(s){window._cmpStores.add(s);});}  var mb=document.getElementById('cmpMetricBtns');  if(mb){mb.innerHTML=METRICS.map(function(m){var on=window._cmpMetric===m[0];return '<button onclick="setCmpMetric(\''+m[0]+'\')" style="padding:5px 12px;border-radius:7px;border:1px solid var(--border);cursor:pointer;font-size:12px;font-family:var(--font);background:'+(on?'var(--accent)':'transparent')+';color:'+(on?'#fff':'var(--text2)')+';font-weight:'+(on?'600':'400')+'">'+m[1]+'</button>';}).join('');}  var sb=document.getElementById('cmpStoreBox');  if(sb){var html='';zoneOrder.forEach(function(z){    var open=window._cmpOpenZones.has(z);    var sel=zoneStores[z].filter(function(s){return window._cmpStores.has(s);}).length;    html+='<div style="border:1px solid var(--border);border-radius:8px;margin-bottom:6px;overflow:hidden">';    html+='<div onclick="toggleCmpZone(\''+z+'\')" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;cursor:pointer;background:var(--bg3);user-select:none">';    html+='<span style="font-size:12px;font-weight:600;color:var(--text)">'+(open?'▾':'▸')+' '+z+'</span>';    html+='<span style="font-size:11px;color:'+(sel>0?'var(--accent)':'var(--text3)')+'">'+(sel>0?sel+' / ':'')+zoneStores[z].length+' 店</span>';    html+='</div>';    if(open){html+='<div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px">';      zoneStores[z].forEach(function(s){var on=window._cmpStores.has(s);html+='<button onclick="toggleCmpStore(\''+s.replace(/'/g,"\\'")+'\')" style="padding:4px 10px;border-radius:14px;border:1px solid '+(on?'var(--accent)':'var(--border)')+';cursor:pointer;font-size:11px;font-family:var(--font);background:'+(on?'rgba(45,80,22,.15)':'transparent')+';color:'+(on?'var(--accent)':'var(--text3)')+'">'+s+'</button>';});      html+='</div>';}    html+='</div>';  });sb.innerHTML=html;}  var dates=[...getActiveDates()];  var PAL=['#2D5016','#28A745','#D39E00','#DC3545','#a78bfa','#22d3ee','#fb923c','#f472b6','#34d399','#e879f9'];  var selArr=[...window._cmpStores];  var ds=selArr.map(function(s,i){var byd={};rows.forEach(function(r){if(r.store===s)byd[r.date]=(byd[r.date]||0)+r[window._cmpMetric];});var c=PAL[i%PAL.length];return {label:s,data:dates.map(function(d){return byd[d]||0;}),borderColor:c,backgroundColor:c,borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0.3,fill:false};});  mkChart('storeCompareChart',{type:'line',data:{labels:dates,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{boxWidth:11,color:'#6B6B6B'}},datalabels:{display:false}},scales:{x:{grid:{display:false},ticks:{color:'#6B6B6B',maxRotation:0,autoSkip:true,maxTicksLimit:10}},y:{grid:{color:'#ECE8DF'},ticks:{color:'#6B6B6B'}}}}});}
 function setCmpMetric(m){window._cmpMetric=m;renderStoreCompare();}
 function toggleCmpStore(s){if(window._cmpStores.has(s))window._cmpStores.delete(s);else window._cmpStores.add(s);renderStoreCompare();}
 function toggleCmpZone(z){if(typeof window._cmpOpenZones==='undefined')window._cmpOpenZones=new Set();if(window._cmpOpenZones.has(z))window._cmpOpenZones.delete(z);else window._cmpOpenZones.add(z);renderStoreCompare();}
@@ -4070,26 +4110,26 @@ function classifyDay(code, pop, psum){
 
 // 取得「上個月」= 資料最新月的前一個月
 function getPrevMonthInfo(){
-  var months = [...new Set(DATA.map(r=>r.month))].sort((a,b)=>a-b);
+  var months = [...new Set(DATA.map(r=>r.year*100+r.month))].sort((a,b)=>a-b);
   var latest = months[months.length-1];
   var prev   = months.length>=2 ? months[months.length-2] : latest;
-  return {latest:latest, prev:prev};
+  return {latest:latest%100, prev:prev%100};
 }
 
 window._weatherForecast = null;  // 快取天氣預報
 
 function computeTargetData(){
-  var months = [...new Set(DATA.map(r=>r.month))].sort((a,b)=>a-b);
+  var months = [...new Set(DATA.map(r=>r.year*100+r.month))].sort((a,b)=>a-b);   // 年*100+月，跨年不會排錯
   var last3 = months.slice(-3);  // 最新三個月
   var baseRows = DATA.filter(function(r){
-    return last3.indexOf(r.month)>=0 && state.zones.has(r.zone) && state.stores.has(r.store);
+    return last3.indexOf(r.year*100+r.month)>=0 && state.zones.has(r.zone) && state.stores.has(r.store);
   });
   if(!baseRows.length) return null;
 
   // 上月（最新月前一個月）總額 → 算本週目標
   var prevMonth = months.length>=2 ? months[months.length-2] : months[months.length-1];
   var prevRows = DATA.filter(function(r){
-    return r.month===prevMonth && state.zones.has(r.zone) && state.stores.has(r.store);
+    return (r.year*100+r.month)===prevMonth && state.zones.has(r.zone) && state.stores.has(r.store);
   });
   var prevTotal = prevRows.reduce(function(a,r){return a+r.revenue;},0);
   var prevDayCount = new Set(prevRows.map(function(r){return r.date;})).size || 30;
@@ -4172,7 +4212,7 @@ function computeTargetData(){
   });
 
   return {
-    last3: last3, prevMonth: prevMonth, prevTotal: prevTotal, prevDayCount: prevDayCount,
+    last3: last3.map(function(m){return m%100;}), prevMonth: prevMonth%100, prevTotal: prevTotal, prevDayCount: prevDayCount,
     weeks: weeks, weeklyTarget: weeklyTarget, growthPct: growthPct,
     weatherAvg: weatherAvg, overallAvg: overallAvg,
     zoneStoreCount: zoneStoreCount, lookupAvg: lookupAvg,
@@ -4946,7 +4986,7 @@ window.GAS_URL = 'https://script.google.com/macros/s/AKfycbz0nZpHKf6RFcCiZJAV5ZK
     return o;
   }
   function applyData(r){
-    DATA = (r.rows||[]).map(normRow).filter(function(x){return x.store && x.revenue>0;});
+    DATA = ugKeyDates((r.rows||[]).map(normRow).filter(function(x){return x.store && x.revenue>0;}));
     window.MEMBER_DATA = (r.members||[]).filter(function(m){return m.week;});
     rebuildMeta(); buildDropdowns();
     state.zones = new Set(ZONES);
